@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/candy.css';
 ---
 <html lang="it">
 <head>
@@ -9,11 +10,11 @@ import '../styles/global.css';
 </head>
 <body>
   <main class="shell">
-    <header class="masthead"><span>ICE_BALL.exe <span class="blink">●</span></span><span>ADVENT MODE / 2026</span></header>
-    <div class="topline"><span>NO CAMERA.</span><span>JUST GET CLOSER.</span></div>
+    <header class="masthead"><span>ICE_BALL.exe <span class="blink">●</span></span><span>♡ CANDY HATE ♡</span></header>
+    <div class="topline"><span>100% TOXIC SUGAR</span><span>JUST GET CLOSER.</span></div>
     <section class="hero">
       <div class="date-strap" id="status">CONNECTING...</div>
-      <h1 id="heading">SHOOT<br/>ME!</h1>
+      <h1 id="heading">I HATE<br/>U ♡</h1>
       <p class="instruction" id="instruction">GRATTA CON IL DITO PER APRIRE IL REGALO DI OGGI</p>
       <div class="scratch-wrap" id="scratch-wrap">
         <div class="gift" id="gift" aria-live="polite">
@@ -25,15 +26,15 @@ import '../styles/global.css';
         <canvas id="scratch" aria-label="Gratta per rivelare la sorpresa" tabindex="0"></canvas>
       </div>
       <div class="hint" id="hint">✳ SCRATCH TO REVEAL ✳</div>
-      <div class="actions"><button id="calendar-button" class="button" type="button">VIEW ADVENT CALENDAR ↗</button><button id="reset-button" class="button secondary" type="button">RE-SCRATCH</button></div>
+      <div class="actions"><button id="calendar-button" class="button" type="button">♡ 24 DAYS OF HATE ♡</button><button id="reset-button" class="button secondary" type="button">RE-SCRATCH</button></div>
     </section>
     <section class="calendar-section" id="calendar" hidden>
-      <div class="section-head"><h2>ADVENT ARCHIVE</h2><button class="close" id="close-calendar" type="button" aria-label="Chiudi calendario">×</button></div>
+      <div class="section-head"><h2>24 DAYS OF HATE</h2><button class="close" id="close-calendar" type="button" aria-label="Chiudi calendario">×</button></div>
       <p>Le caselle passate restano consultabili. Quelle future stanno ancora dormendo.</p>
       <div class="calendar-grid" id="calendar-grid"></div>
       <p class="tiny">✳ 24 LITTLE SIGNALS — 1 LIVING PORTAL</p>
     </section>
-    <footer><span>PHYSICAL OBJECT / DIGITAL AFFECTION</span><span>ED. 001/010</span></footer>
+    <footer><span>MADE WITH HATE &amp; LUV BY MICOL</span><span>ED. 001/010</span></footer>
   </main>
   <script>
     import {days} from '../data/days';
@@ -46,7 +47,7 @@ import '../styles/global.css';
     const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
     const dayInRome=()=>{const parts=fmt.formatToParts(new Date()); const obj=Object.fromEntries(parts.map(p=>[p.type,p.value]));return {year:Number(obj.year),month:Number(obj.month),day:Number(obj.day),key:`${obj.year}-${obj.month}-${obj.day}`};};
     let dateKey='', current=1, active=false, scratching=false, revealed=false, lastX=0,lastY=0,moves=0;
-    const forceDay=new URLSearchParams(location.search).get('demoDay'); // demo only; disable before real release
+    const demo=Number(new URLSearchParams(location.search).get('demoDay')); const forceDay=Number.isInteger(demo)&&demo>=1&&demo<=24?String(demo):null; // demo only; disable before real release
     function selectedDay():number {
       const now=dayInRome();
       if(forceDay && Number(forceDay)>=1 && Number(forceDay)<=24) return Number(forceDay);
@@ -64,11 +65,19 @@ import '../styles/global.css';
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       canvas.style.width=w+'px';canvas.style.height=h+'px';
       context.setTransform(dpr,0,0,dpr,0,0);
-      context.globalCompositeOperation='source-over';context.fillStyle='#b9babc';context.fillRect(0,0,w,h);
-      context.fillStyle='#343434';context.textAlign='center';context.textBaseline='middle';
-      context.font='900 100px Arial, sans-serif';context.fillText(String(current).padStart(2,'0'),w/2,h/2-14);
-      context.font='bold 14px monospace';context.fillText('SCRATCH ME! ♡',w/2,h/2+74);
-      for(let i=0;i<100;i++){const x=((i*41+11)%101)/101*w,y=((i*67+23)%103)/103*h;context.fillStyle=i%2?'#ffffff33':'#22222218';context.fillRect(x,y,2,2)}
+      context.globalCompositeOperation='source-over';
+      const palette=['#ff008c','#a900ff','#ff002b','#ff69c7','#c8ff00','#00dfff'];
+      const accent=palette[(current-1)%palette.length];
+      context.fillStyle=accent;context.fillRect(0,0,w,h);
+      for(let i=0;i<110;i++){const x=((i*41+current*11)%113)/113*w,y=((i*67+23)%109)/109*h;context.fillStyle=i%3?'#ffffff':'#ffff00';context.font=(8+i%17)+'px Arial';context.fillText(i%2?'✦':'♡',x,y);}
+      const r=Math.min(w*.31,h*.36), cx=w/2,cy=h*.56;
+      context.strokeStyle='#111';context.lineWidth=7;context.beginPath();context.moveTo(cx,cy-r);context.quadraticCurveTo(cx-10,cy-r-42,cx+42,cy-r-30);context.stroke();
+      context.font='30px Arial';context.fillStyle='#ffff00';context.fillText('✷',cx+40,cy-r-25);
+      const chrome=context.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+      ['#777','#fff','#b9a6d0','#fff','#888','#fff'].forEach((c,i)=>chrome.addColorStop(i/5,c));
+      context.beginPath();context.arc(cx,cy,r,0,Math.PI*2);context.fillStyle=chrome;context.fill();context.strokeStyle='#111';context.lineWidth=5;context.stroke();
+      context.textAlign='center';context.textBaseline='middle';context.font='italic 900 '+Math.round(r*.95)+'px Arial';context.strokeStyle='#fff';context.lineWidth=4;context.strokeText(String(current).padStart(2,'0'),cx,cy-5);context.fillStyle='#ff008c';context.fillText(String(current).padStart(2,'0'),cx,cy-5);
+      context.font='bold 12px monospace';context.fillStyle='#111';context.fillText('SCRATCH ME ♡',cx,cy+r*.48);
       canvas.hidden=false;revealed=false;moves=0;
     }
     function point(e:PointerEvent){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
@@ -86,7 +95,10 @@ import '../styles/global.css';
     }
     function reveal(){
       revealed=true;scratching=false;canvas.hidden=true;
-      $('hint').textContent='ACCESS GRANTED ♡';
+      $('hint').textContent='BOOM! ♡';
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        for(let i=0;i<18;i++){const heart=document.createElement('span');heart.className='burst-heart';heart.textContent=i%3?'♡':'✦';heart.style.setProperty('--dx',Math.cos(i*Math.PI/9)*150+'px');heart.style.setProperty('--dy',Math.sin(i*Math.PI/9)*150+'px');wrap.append(heart);setTimeout(()=>heart.remove(),850);}
+      }
       try{sessionStorage.setItem('ice-reveal-'+dateKey+'-'+current,'1')}catch{}
     }
     canvas.addEventListener('pointerdown',(e)=>{if(!active||revealed)return;scratching=true;canvas.setPointerCapture(e.pointerId);const p=point(e);lastX=p.x;lastY=p.y;scratchLine(p.x,p.y,p.x,p.y);e.preventDefault()});
@@ -98,7 +110,7 @@ import '../styles/global.css';
       current=day;dateKey=dayInRome().key;
       active=available(day);
       const content=days[day-1];
-      $('heading').innerHTML=active?'SHOOT<br/>ME!':'NOT<br/>YET.';
+      $('heading').innerHTML=active?'I HATE<br/>U ♡':'NOT<br/>YET.';
       $('status').textContent=active?`DECEMBER ${String(day).padStart(2,'0')} / 2026 — SIGNAL AVAILABLE`:'THIS WINDOW IS NOT OPEN YET';
       $('gift').style.background=content.background;
       $('gift-emoji').textContent=content.emoji;$('gift-label').textContent=content.label;$('gift-message').textContent=content.message;
