@@ -2,7 +2,7 @@
 ---
 <html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ICE BALL / STUDIO</title></head><body>
 <h1>ICE_BALL / PROFILE STUDIO</h1><main><aside>
-<label>Preset <select id="preset"><option>PIXEL BOMB V03</option><option>PIXEL BOMB V02</option><option>PIXEL HEART</option><option>PIXEL STAR</option></select></label>
+<label>Preset <select id="preset"><option>PIXEL BOMB V04 — Ø100</option><option>PIXEL BOMB V02</option><option>PIXEL HEART</option><option>PIXEL STAR</option></select></label>
 <label>Pixel mm <input id="step" type="number" min="5" max="30" value="5" step="5"/></label>
 <label>Tool <select id="tool"><option value="paint">Draw / erase</option><option value="nfc">Move NFC</option></select></label>
 <label>Import SVG <input id="upload" type="file" accept=".svg,image/svg+xml"/></label>
@@ -11,12 +11,12 @@
 <script is:inline>
 const $=id=>document.getElementById(id), N=20, S='http://www.w3.org/2000/svg';
 const presets=[
-['.......##.','......###.','..###..#..','.######...','##.#####..','########..','########..','.######...','..####....'],
+["....................","....................","..............#.....","............#####...","....####...####.....","....#..########.....","....#..#######......","...############.....","...############.....","..##############....","..##############....","..##############....","..##############....","..##############....","..##############....","...############.....","...############.....","....##########......","......######........","...................."],
 ['..........###','.........####','........###..','.......##....','...#####.....','..#######....','.##.######...','###########..','###########..','###########..','###########..','.#########...','..#######....','...#####.....','....###......'],
 ['.###.###.','#########','#########','#########','.#######.','..#####..','...###...','....#....'],
 ['....#....','...###...','...###...','#########','.#######.','..#####..','..##.##..','..#...#..']
 ];let cells=new Set(), nfc=[4.5,6.5];
-function load(){cells.clear();presets[$('preset').selectedIndex].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')cells.add(x+','+y)}));nfc=$('preset').selectedIndex===1?[5.5,9.5]:[4.5,5.5];draw()}
+function load(){cells.clear();presets[$('preset').selectedIndex].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')cells.add(x+','+y)}));nfc=$('preset').selectedIndex===1?[5.5,9.5]:$('preset').selectedIndex===0?[9,12]:[4.5,5.5];draw()}
 function el(tag,attrs){const e=document.createElementNS(S,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
 function draw(){const b=$('board'),step=Math.max(5,Number($('step').value)||5);b.replaceChildren();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y;b.append(el('rect',{x:x*10,y:y*10,width:10,height:10,fill:cells.has(k)?'#ff008c':'#171717',stroke:'#555','stroke-width':.25}))}b.append(el('circle',{cx:nfc[0]*10,cy:nfc[1]*10,r:140/step,fill:'none',stroke:'white','stroke-dasharray':'2 1','pointer-events':'none'}));let a=[...cells].map(k=>k.split(',').map(Number));let w=a.length?(Math.max(...a.map(p=>p[0]))-Math.min(...a.map(p=>p[0]))+1)*step:0,h=a.length?(Math.max(...a.map(p=>p[1]))-Math.min(...a.map(p=>p[1]))+1)*step:0;let ok=true;for(let i=0;i<360;i++){let t=i*Math.PI/180;for(let r=0;r<=15.2;r+=.4){if(!cells.has(Math.floor(nfc[0]+r*Math.cos(t)/step)+','+Math.floor(nfc[1]+r*Math.sin(t)/step)))ok=false}}$('status').textContent=w+' × '+h+' mm · '+(Math.max(w,h)<=100?'within 100 mm':'over 100 mm')+' · NFC margin sample: '+(ok?'OK':'check position')}
 $('board').addEventListener('pointerdown',e=>{let p=$('board').createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform($('board').getScreenCTM().inverse());let x=Math.floor(p.x/10),y=Math.floor(p.y/10);if(x<0||y<0||x>=N||y>=N)return;if($('tool').value==='nfc')nfc=[p.x/10,p.y/10];else{let k=x+','+y;cells.has(k)?cells.delete(k):cells.add(k)}draw()});
