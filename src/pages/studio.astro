@@ -5,8 +5,11 @@
 <label>Preset <select id="preset"><option>PIXEL BOMB MASTER — reference 3 mm</option><option>PIXEL BOMB V02</option><option>PIXEL HEART</option><option>PIXEL STAR</option></select></label>
 <label>Pixel mm <input id="step" type="range" min="0" max="10" value="3" step="0.5"/><output id="pixelvalue">3 mm</output><small>Re-pixelize fixed physical profile · 50% cell coverage</small></label>
 <label>Sphere diameter mm <input id="diameter" type="range" min="40" max="200" value="120" step="1"/><output id="diamvalue">120 mm</output></label><label>Tool <select id="tool"><option value="paint">Draw / erase</option><option value="nfc">Move NFC</option></select></label>
+<label>Scala profilo <input id="profile-scale" type="range" min="25" max="200" value="100" step="1"/><output id="scale-value">100%</output></label>
+<label>Testo sul fronte <input id="tap-text" type="text" value="TAP ME" maxlength="60"/></label>
+<label>Peso Helvetica <select id="tap-weight"><option value="400">Regular</option><option value="700">Bold</option></select></label>
 <label>Import SVG <input id="upload" type="file" accept=".svg,image/svg+xml"/></label>
-<button id="clear">Clear</button><button id="save">Export SVG</button><button id="save-print">Export TAP ME SVG</button><p id="status"></p><p>NFC Ø28 × 0.6 mm · base 1.2 mm · cover 0.8 mm. Square hole: erase a pixel surrounded by material.</p>
+<button id="clear">Clear</button><button id="save">Export SVG</button><button id="save-print">Export testo SVG</button><p id="status"></p><p>NFC Ø28 × 0.6 mm · base 1.2 mm · cover 0.8 mm. Square hole: erase a pixel surrounded by material.</p>
 </aside><section><svg id="board" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg></section></main>
 <script is:inline>
 const $=id=>document.getElementById(id), S='http://www.w3.org/2000/svg';
@@ -21,24 +24,71 @@ function resample(){if(Number($('step').value)===0){draw();return}current=Math.m
 
 function load(){current=3;N=40;cells.clear();let i=$('preset').selectedIndex;if(i===0){const rows=["....................##...",".................#..##...","................###.##...",".................#####.##",".................########",".............##########..","........###.###..#######.",".......####.###..####.###",".......#..####...#.##..##","......######.......##....","......######........#....","....##########...........","....##########...........","..##############.........","..##############.........","##################.......","##################.......","##################.......","##################.......","##################.......","##################.......","##################.......","..##############.........","..##############.........","..##############.........","....##########...........","......######.............","......######............."];rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='#')cells.add((x+9)+','+(y+6))}));nfc=[18,25]}else if(i===2){for(let y=0;y<N;y++)for(let x=0;x<N;x++){let X=(x+.5-20)/12,Y=(20-y-.5)/12;if((X*X+Y*Y-1)**3-X*X*Y**3<=0)cells.add(x+','+y)}nfc=[20,19]}else if(i===3){let poly=Array.from({length:10},(_,j)=>{let a=-Math.PI/2+j*Math.PI/5,r=j%2?8:16;return [20+r*Math.cos(a),20+r*Math.sin(a)]});for(let y=0;y<N;y++)for(let x=0;x<N;x++){let inside=false;for(let j=0,k=9;j<10;k=j++){let [a,b]=poly[j],[d,e]=poly[k];if((b>y+.5)!=(e>y+.5)&&x+.5<(d-a)*(y+.5-b)/(e-b)+a)inside=!inside}if(inside)cells.add(x+','+y)}nfc=[20,20]}else{presets[1].forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='#')for(let a=0;a<2;a++)for(let b=0;b<2;b++)cells.add((x*2+a+7)+','+(y*2+b+4))}));nfc=[18,23]}capture();resample()}
 function smoothPath(){let edges=new Map();function edge(a,b){let k=a.join(',')+'|'+b.join(','),rev=b.join(',')+'|'+a.join(',');if(edges.has(rev))edges.delete(rev);else edges.set(k,[a,b])}for(let [x,y,s] of source){let a=[x,y],b=[x+s,y],c=[x+s,y+s],d=[x,y+s];edge(a,b);edge(b,c);edge(c,d);edge(d,a)}let paths=[];while(edges.size){let [key,[a,b]]=edges.entries().next().value;edges.delete(key);let pts=[a,b];while(b.join(',')!==a.join(',')){let next=[...edges].find(([k,v])=>v[0].join(',')===b.join(','));if(!next)break;edges.delete(next[0]);b=next[1][1];pts.push(b)}if(pts.length<4)continue;pts.pop();let mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let start=mid(pts[pts.length-1],pts[0]);paths.push('M'+start.join(' ')+pts.map((p,i)=>'Q'+p.join(' ')+' '+mid(p,pts[(i+1)%pts.length]).join(' ')).join('')+'Z')}return paths.join(' ')}
-function drawSmooth(){let b=$('board'),d=Number($('diameter').value),extent=Math.max(240,d*2);b.setAttribute('viewBox',`${120-extent/2} ${120-extent/2} ${extent} ${extent}`);b.replaceChildren();b.append(el('path',{d:smoothPath(),transform:'scale(2)',fill:'#ff008c','fill-rule':'evenodd'}));b.append(el('circle',{cx:120,cy:120,r:d,fill:'none',stroke:'#aaa','stroke-dasharray':'3 2'}));b.append(el('circle',{cx:physicalNfc[0]*2,cy:physicalNfc[1]*2,r:28,fill:'none',stroke:'white','stroke-dasharray':'2 1'}));b.append(tapLabel(physicalNfc[0]*2,physicalNfc[1]*2,8));$('pixelvalue').textContent='0 · smooth';$('diamvalue').textContent=d+' mm';$('status').textContent='Smooth contour preview · Ø'+d+' mm · NFC Ø28 mm · rounded SVG export available'}
+const profileScale=()=>Number($('profile-scale').value)/100;
+const scaleFromCenter=(value,center,factor=profileScale())=>center+(value-center)*factor;
+function drawSmooth(){let b=$('board'),d=Number($('diameter').value),extent=Math.max(240,240*profileScale(),d*2);b.setAttribute('viewBox',`${120-extent/2} ${120-extent/2} ${extent} ${extent}`);b.replaceChildren();b.append(el('path',{d:smoothPath(),transform:`translate(120 120) scale(${2*profileScale()}) translate(-60 -60)`,fill:'#ff008c','fill-rule':'evenodd'}));b.append(el('circle',{cx:120,cy:120,r:d,fill:'none',stroke:'#aaa','stroke-dasharray':'3 2'}));b.append(el('circle',{cx:physicalNfc[0]*2,cy:physicalNfc[1]*2,r:28,fill:'none',stroke:'white','stroke-dasharray':'2 1'}));b.append(tapLabel(physicalNfc[0]*2,physicalNfc[1]*2,8));$('pixelvalue').textContent='0 · smooth';$('diamvalue').textContent=d+' mm';$('status').textContent='Smooth contour preview · Ø'+d+' mm · NFC Ø28 mm · rounded SVG export available'}
 function tapLabel(x,y,size){
-  const label=el('text',{x,y,fill:'#000','font-family':'Helvetica, Arial, sans-serif','font-size':size,'text-anchor':'middle','dominant-baseline':'central','pointer-events':'none'});
-  label.textContent='TAP ME';
+  const label=el('text',{x,y,fill:'#000','font-family':'Helvetica, Arial, sans-serif','font-size':size,'font-weight':$('tap-weight').value,'text-anchor':'middle','dominant-baseline':'central','pointer-events':'none'});
+  label.textContent=$('tap-text').value;
   return label;
 }
 function el(tag,attrs){const e=document.createElementNS(S,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
-function draw(){if(Number($('step').value)===0){drawSmooth();return}const b=$('board'),step=Math.min(10,Math.max(.5,Number($('step').value)));$('pixelvalue').textContent=step+' mm';$('diamvalue').textContent=$('diameter').value+' mm';const extent=Math.max(240,N*step*2,Number($('diameter').value)*2);b.setAttribute('viewBox',`${120-extent/2} ${120-extent/2} ${extent} ${extent}`);b.replaceChildren();const scale=step*2,offset=120-N*scale/2;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y;b.append(el('rect',{x:offset+x*scale,y:offset+y*scale,width:scale,height:scale,fill:cells.has(k)?'#ff008c':'#171717',stroke:'#555','stroke-width':.25}))}b.append(el('circle',{cx:offset+nfc[0]*scale,cy:offset+nfc[1]*scale,r:28,fill:'none',stroke:'white','stroke-dasharray':'2 1','pointer-events':'none'}));if(cells.size)b.append(tapLabel(offset+nfc[0]*scale,offset+nfc[1]*scale,8));let a=[...cells].map(k=>k.split(',').map(Number));let w=a.length?(Math.max(...a.map(p=>p[0]))-Math.min(...a.map(p=>p[0]))+1)*step:0,h=a.length?(Math.max(...a.map(p=>p[1]))-Math.min(...a.map(p=>p[1]))+1)*step:0;let seen=new Set(), queue=a.length?[a[0]]:[];while(queue.length){let [x,y]=queue.pop(),k=x+','+y;if(seen.has(k)||!cells.has(k))continue;seen.add(k);queue.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}let connected=a.length>0&&seen.size===a.length;let circle=a.length>0&&a.every(([x,y])=>Math.hypot(Math.abs(x+.5-N/2)+.5,Math.abs(y+.5-N/2)+.5)*step<=Number($('diameter').value)/2);b.append(el('circle',{cx:120,cy:120,r:Number($('diameter').value),fill:'none',stroke:circle?'#aaa':'#ff5555','stroke-dasharray':'3 2','pointer-events':'none'}));let ok=true;for(let i=0;i<360;i++){let t=i*Math.PI/180;for(let r=0;r<=15.2;r+=.4){if(!cells.has(Math.floor(nfc[0]+r*Math.cos(t)/step)+','+Math.floor(nfc[1]+r*Math.sin(t)/step)))ok=false}}$('status').textContent=w+' × '+h+' mm · '+(circle?'Ø'+$('diameter').value+' OK':'outside Ø'+$('diameter').value)+' · '+(connected?'Connected':'Disconnected')+' · NFC Ø28 mm · NFC margin sample: '+(ok?'OK':'check position')}
-$('board').addEventListener('pointerdown',e=>{let p=$('board').createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform($('board').getScreenCTM().inverse());if(Number($('step').value)===0){if($('tool').value==='nfc'){physicalNfc=[p.x/2,p.y/2];draw()}return}let scale=current*2,offset=120-N*scale/2;let x=Math.floor((p.x-offset)/scale),y=Math.floor((p.y-offset)/scale);if(x<0||y<0||x>=N||y>=N)return;if($('tool').value==='nfc')nfc=[(p.x-offset)/scale,(p.y-offset)/scale];else{let k=x+','+y;cells.has(k)?cells.delete(k):cells.add(k)}capture();draw()});
+function draw(){$('scale-value').textContent=$('profile-scale').value+'%';if(Number($('step').value)===0){drawSmooth();return}const b=$('board'),step=Math.min(10,Math.max(.5,Number($('step').value)));$('pixelvalue').textContent=step+' mm';$('diamvalue').textContent=$('diameter').value+' mm';const extent=Math.max(240,N*step*2*profileScale(),Number($('diameter').value)*2);b.setAttribute('viewBox',`${120-extent/2} ${120-extent/2} ${extent} ${extent}`);b.replaceChildren();const scale=step*2*profileScale(),offset=120-N*scale/2;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y;b.append(el('rect',{x:offset+x*scale,y:offset+y*scale,width:scale,height:scale,fill:cells.has(k)?'#ff008c':'#171717',stroke:'#555','stroke-width':.25}))}b.append(el('circle',{cx:physicalNfc[0]*2,cy:physicalNfc[1]*2,r:28,fill:'none',stroke:'white','stroke-dasharray':'2 1','pointer-events':'none'}));if(cells.size)b.append(tapLabel(physicalNfc[0]*2,physicalNfc[1]*2,8));let a=[...cells].map(k=>k.split(',').map(Number));let w=a.length?(Math.max(...a.map(p=>p[0]))-Math.min(...a.map(p=>p[0]))+1)*step:0,h=a.length?(Math.max(...a.map(p=>p[1]))-Math.min(...a.map(p=>p[1]))+1)*step:0;let seen=new Set(), queue=a.length?[a[0]]:[];while(queue.length){let [x,y]=queue.pop(),k=x+','+y;if(seen.has(k)||!cells.has(k))continue;seen.add(k);queue.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}let connected=a.length>0&&seen.size===a.length;let circle=a.length>0&&a.every(([x,y])=>Math.hypot(Math.abs(x+.5-N/2)+.5,Math.abs(y+.5-N/2)+.5)*step*profileScale()<=Number($('diameter').value)/2);b.append(el('circle',{cx:120,cy:120,r:Number($('diameter').value),fill:'none',stroke:circle?'#aaa':'#ff5555','stroke-dasharray':'3 2','pointer-events':'none'}));let ok=true;for(let i=0;i<360;i++){let t=i*Math.PI/180;for(let r=0;r<=15.2;r+=.4){if(!cells.has(Math.floor((scaleFromCenter(physicalNfc[0]+r*Math.cos(t),60,1/profileScale())-(120-N*step)/2)/step)+','+Math.floor((scaleFromCenter(physicalNfc[1]+r*Math.sin(t),60,1/profileScale())-(120-N*step)/2)/step)))ok=false}}$('status').textContent=w+ ' × '+h+' mm · '+(circle?'Ø'+$('diameter').value+' OK':'outside Ø'+$('diameter').value)+' · '+(connected?'Connected':'Disconnected')+' · NFC Ø28 mm · NFC margin sample: '+(ok?'OK':'check position')}
+const board=$('board');
+let nfcDrag;
+function boardPoint(event){
+  const point=board.createSVGPoint();
+  point.x=event.clientX;
+  point.y=event.clientY;
+  return point.matrixTransform(board.getScreenCTM().inverse());
+}
+function moveNfc(point){
+  physicalNfc=[point.x/2+nfcDrag.dx,point.y/2+nfcDrag.dy];
+  const offset=(120-N*current)/2;
+  nfc=physicalNfc.map(value=>(value-offset)/current);
+  draw();
+}
+board.addEventListener('pointerdown',event=>{
+  if(event.button!==0||nfcDrag)return;
+  const point=boardPoint(event);
+  const dx=physicalNfc[0]-point.x/2;
+  const dy=physicalNfc[1]-point.y/2;
+  const onNfc=Math.hypot(dx,dy)<=14;
+  if($('tool').value==='nfc'||onNfc){
+    nfcDrag={id:event.pointerId,dx:onNfc?dx:0,dy:onNfc?dy:0};
+    board.setPointerCapture(event.pointerId);
+    moveNfc(point);
+    return;
+  }
+  if(Number($('step').value)===0)return;
+  const cellSize=current*2*profileScale();
+  const offset=120-N*cellSize/2;
+  const x=Math.floor((point.x-offset)/cellSize);
+  const y=Math.floor((point.y-offset)/cellSize);
+  if(x<0||y<0||x>=N||y>=N)return;
+  const key=x+','+y;
+  cells.has(key)?cells.delete(key):cells.add(key);
+  capture();
+  draw();
+});
+board.addEventListener('pointermove',event=>{
+  if(nfcDrag?.id===event.pointerId)moveNfc(boardPoint(event));
+});
+board.addEventListener('lostpointercapture',event=>{
+  if(nfcDrag?.id===event.pointerId)nfcDrag=undefined;
+});
+for(const id of ['profile-scale','tap-text','tap-weight'])$(id).oninput=draw;
 $('preset').onchange=load;$('step').oninput=resample;$('diameter').oninput=draw;$('clear').onclick=()=>{cells.clear();source=[];capture();draw()};
 function exportProfile(printOnly){
   const step=current;
   const smooth=Number($('step').value)===0;
   const offset=(120-N*step)/2;
-  const squares=smooth?source:[...cells].map(key=>{
+  const profileSquares=smooth?source:[...cells].map(key=>{
     const [x,y]=key.split(',').map(Number);
     return [offset+x*step,offset+y*step,step];
   });
+  const factor=profileScale();
+  const squares=profileSquares.map(([x,y,size])=>[scaleFromCenter(x,60),scaleFromCenter(y,60),size*factor]);
   if(!squares.length)return;
   const x0=Math.min(...squares.map(([x])=>x));
   const y0=Math.min(...squares.map(([,y])=>y));
@@ -53,7 +103,7 @@ function exportProfile(printOnly){
     description.textContent=`NFC center ${nfcX},${nfcY} mm; diameter 28; depth 0.6; base 1.2; cover 0.8`;
     svg.append(description);
     if(smooth){
-      svg.append(el('path',{d:smoothPath(),transform:`translate(${-x0} ${-y0})`,fill:'#ff008c','fill-rule':'evenodd'}));
+      svg.append(el('path',{d:smoothPath(),transform:`translate(${60*(1-factor)-x0} ${60*(1-factor)-y0}) scale(${factor})`,fill:'#ff008c','fill-rule':'evenodd'}));
     }else{
       const profile=el('g',{fill:'#ff008c'});
       for(const [x,y,size] of squares)profile.append(el('rect',{x:x-x0,y:y-y0,width:size,height:size}));
