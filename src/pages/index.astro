@@ -26,7 +26,7 @@ import '../styles/candy.css';
         <canvas id="scratch" aria-label="Gratta per rivelare la sorpresa" tabindex="0"></canvas>
       </div>
       <div class="hint" id="hint">✳ SCRATCH TO REVEAL ✳</div>
-      <div class="actions"><button id="calendar-button" class="button" type="button">♡ 24 DAYS OF HATE ♡</button><button id="reset-button" class="button secondary" type="button">RE-SCRATCH</button></div>
+      <div class="actions"><button id="calendar-button" class="button" type="button">▦ CALENDAR</button><button id="info-button" class="button" type="button" aria-label="Informazioni e fonti">ⓘ INFO</button><button id="reset-button" class="button secondary" type="button">RE-SCRATCH</button></div>
     </section>
     <section class="calendar-section" id="calendar" hidden>
       <div class="section-head"><h2>24 DAYS OF HATE</h2><button class="close" id="close-calendar" type="button" aria-label="Chiudi calendario">×</button></div>
@@ -34,7 +34,7 @@ import '../styles/candy.css';
       <div class="calendar-grid" id="calendar-grid"></div>
       <p class="tiny">✳ 24 LITTLE SIGNALS — 1 LIVING PORTAL</p>
     </section>
-    <footer><span>MADE WITH HATE &amp; LUV BY MICOL</span><span>ED. 001/010</span></footer>
+    <dialog id="info-panel"><button id="close-info" type="button">×</button><h2>TAP ME w/love</h2><p>Momenti epici e tragici della società italiana, 2026.</p><p>Le fonti delle singole esperienze saranno aggiunte dopo la verifica editoriale.</p></dialog><footer><span>MADE WITH HATE &amp; LUV BY MICOL</span><span>ED. 001/010</span></footer>
   </main>
   <script>
     import {days} from '../data/days';
@@ -99,7 +99,7 @@ import '../styles/candy.css';
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
         for(let i=0;i<18;i++){const heart=document.createElement('span');heart.className='burst-heart';heart.textContent=i%3?'♡':'✦';heart.style.setProperty('--dx',Math.cos(i*Math.PI/9)*150+'px');heart.style.setProperty('--dy',Math.sin(i*Math.PI/9)*150+'px');wrap.append(heart);setTimeout(()=>heart.remove(),850);}
       }
-      try{sessionStorage.setItem('ice-reveal-'+dateKey+'-'+current,'1')}catch{}
+      try{localStorage.setItem('ice-reveal-2026-'+current,'1')}catch{}
     }
     canvas.addEventListener('pointerdown',(e)=>{if(!active||revealed)return;scratching=true;canvas.setPointerCapture(e.pointerId);const p=point(e);lastX=p.x;lastY=p.y;scratchLine(p.x,p.y,p.x,p.y);e.preventDefault()});
     canvas.addEventListener('pointermove',(e)=>{if(!scratching||revealed)return;const p=point(e);scratchLine(p.x,p.y,lastX,lastY);lastX=p.x;lastY=p.y;checkReveal();e.preventDefault()});
@@ -122,7 +122,7 @@ import '../styles/candy.css';
       $('instruction').textContent=active?'GRATTA CON IL DITO PER APRIRE IL REGALO':'TORNA QUANDO SARÀ IL MOMENTO';
       $('hint').textContent=active?'✳ SCRATCH TO REVEAL ✳':'✳ SIGNAL LOCKED ✳';
       $('reset-button').hidden=!active;
-      if(active){drawCoating();}else {canvas.hidden=true;$('gift-emoji').textContent='🔒';$('gift-message').textContent='Torna più tardi.';}
+      if(active){drawCoating();try{if(localStorage.getItem('ice-reveal-2026-'+day)==='1'){revealed=true;canvas.hidden=true;$('hint').textContent='BOOM! ♡';}}catch{}}else {canvas.hidden=true;$('gift-emoji').textContent='🔒';$('gift-message').textContent='Torna più tardi.';}
       renderGrid();
     }
     function renderGrid(){
@@ -135,10 +135,13 @@ import '../styles/candy.css';
     }
     $('calendar-button').addEventListener('click',()=>{calendar.hidden=!calendar.hidden;if(!calendar.hidden)calendar.scrollIntoView({behavior:'smooth'})});
     $('close-calendar').addEventListener('click',()=>{calendar.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
-    $('reset-button').addEventListener('click',()=>render(current));
+    const info=$('info-panel') as HTMLDialogElement;
+    $('info-button').addEventListener('click',()=>info.showModal());
+    $('close-info').addEventListener('click',()=>info.close());
+    $('reset-button').addEventListener('click',()=>{try{localStorage.removeItem('ice-reveal-2026-'+current)}catch{}render(current)});
     const query=new URLSearchParams(location.search);
     const start=Number(query.get('demoDay'));render(Number.isInteger(start)&&start>=1&&start<=24?start:selectedDay());
     addEventListener('resize',()=>{if(active&&!revealed)drawCoating()});
     setInterval(()=>{const next=dayInRome().key;if(next!==dateKey){dateKey=next;render(selectedDay())}},20000);
   </script>
-</body></html>
+<style is:global>body{min-height:100svh;display:grid;place-items:center;margin:0;padding:16px;box-sizing:border-box}.shell{width:min(100%,390px);box-sizing:border-box;margin:auto}.scratch-wrap{width:100%;max-width:340px;aspect-ratio:1/1;height:auto;margin-inline:auto;box-sizing:border-box}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.actions .button{font-size:12px;padding:8px 12px;min-height:44px}.calendar-section:not([hidden]){position:fixed;z-index:30;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(90vw,390px);max-height:85svh;overflow:auto;box-sizing:border-box}#info-panel{width:min(85vw,340px);border:5px ridge white;background:#ffd6f2;color:#42002e;padding:20px}#info-panel::backdrop{background:#42002e99}#close-info{float:right}canvas[hidden]{display:none!important}</style></body></html>
