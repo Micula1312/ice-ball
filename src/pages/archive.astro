@@ -8,4 +8,31 @@ const published=facts.filter(f=>f.published);
 <div class="eyebrow"><span>ARCHIVIO / 2026</span><span>{published.length} FRAMMENTI</span></div>
 <h1>Index</h1><p class="index-intro">Momenti epici e tragici della società italiana.</p>
 <ol class="index-list">{published.map(f=><li><a href={base+'?id='+f.id}><span class="index-meta">{f.id}</span><div><strong>{f.title}</strong><em>{f.question}</em><span class="index-meta">{f.category} / {f.date}</span></div><span aria-hidden="true">↗</span></a></li>)}</ol>
+<nav class="pagination" id="index-pagination" aria-label="Pagine dell’indice" hidden><button type="button" id="index-prev">← PRECEDENTE</button><span id="index-count" aria-live="polite"></span><button type="button" id="index-next">SUCCESSIVA →</button></nav>
 </Stellar>
+<script>
+const entries = [...document.querySelectorAll<HTMLLIElement>('.index-list li')];
+const pager = document.querySelector<HTMLElement>('#index-pagination')!;
+const prev = document.querySelector<HTMLButtonElement>('#index-prev')!;
+const next = document.querySelector<HTMLButtonElement>('#index-next')!;
+const count = document.querySelector<HTMLElement>('#index-count')!;
+const wide = matchMedia('(min-width:720px)');
+const short = matchMedia('(max-height:740px)');
+let page = 0;
+const size = () => wide.matches ? (short.matches ? 10 : 12) : (short.matches ? 4 : 5);
+function draw() {
+  const per = size(), pages = Math.ceil(entries.length / per);
+  page = Math.max(0, Math.min(page, pages - 1));
+  entries.forEach((entry, i) => entry.hidden = i < page * per || i >= (page + 1) * per);
+  prev.disabled = page === 0;
+  next.disabled = page === pages - 1;
+  count.textContent = `${page * per + 1}–${Math.min((page + 1) * per,entries.length)} / ${entries.length}`;
+  pager.hidden = pages <= 1;
+  document.querySelector('.index-list')?.scrollTo(0,0);
+}
+prev.addEventListener('click', () => { page--; draw(); });
+next.addEventListener('click', () => { page++; draw(); });
+wide.addEventListener('change', () => { page = 0; draw(); });
+short.addEventListener('change', () => { page = 0; draw(); });
+draw();
+</script>
