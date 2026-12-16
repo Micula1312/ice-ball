@@ -6,12 +6,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#090909"/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#080808"/>
 <title>{title}</title><meta name="description" content="Un piccolo souvenir dal 2026."/>
 {page === 'admin' && <meta name="robots" content="noindex,nofollow"/>}
 </head>
-<body><div class="site">
-<header class="header"><a class="brand" href={base}>TAP ME <em>w/love</em> ★</a><div class="meta">ITALY / 2026<br/>MICOL GELSI</div></header>
+<body data-page={page}><div class="site">
+<header class="header"><a class="brand" href={base}>TAP ME <em>w/love</em> <span class="star" aria-hidden="true">★</span></a><div class="meta">ITALY / 2026<br/>MICOL GELSI</div></header>
 <nav class="site-nav" aria-label="Navigazione"><a href={base} aria-current={page==='random'?'page':undefined}>↻ RANDOM</a><a href={base+'archive/'} aria-current={page==='archive'?'page':undefined}>▦ INDEX</a><a class="portal-link" href={base+'portal/'} aria-current={page==='portal'?'page':undefined}>♡ PORTAL</a></nav>
 <main><slot/></main>
 <footer class="footer"><span>Un piccolo souvenir dal 2026.<br/>Edizione di 20 esemplari.</span><em>Buon Natale 2026</em></footer>
