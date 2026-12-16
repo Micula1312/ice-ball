@@ -1,0 +1,28 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ITALY_2026.EXE — Lab</title></head><body>
+<header><a href={base}>★ TAP ME w/love</a><small>LAB / PROTOTIPI NON PUBBLICATI</small></header>
+<h1>ITALY_2026.EXE</h1><p>Un piccolo souvenir dal 2026.</p>
+<section><h2>01 / CONCRETE.EXE</h2><output id="area">0 m²</output><canvas id="soil" width="320" height="180"></canvas><label>Velocità dimostrativa (m²/s) <input id="rate" type="number" min="0" max="100" step=".1" value="3.2"/></label><button id="reset">RESTART</button><p>Simulazione astratta. Valore iniziale da verificare sul rapporto ISPRA/SNPA prima della pubblicazione.</p><a href="https://www.isprambiente.gov.it/">ISPRA — fonte da completare</a></section>
+<section class="memorial"><h2>03 / FEMMINICIDI</h2><p>Non soltanto numeri.</p><div id="dots" aria-hidden="true"></div><label>Numero dimostrativo <input id="number" type="number" min="0" max="500" value="78"/></label><p>Prototipo: conteggio e metodologia da verificare prima della pubblicazione.</p><a href="https://nonunadimeno.wordpress.com/">Non Una Di Meno</a></section>
+<section class="bureau"><h2>05 / PARENTAL CONTROL</h2><p>Portale immaginario — simulazione satirica</p><form id="request"><label><input type="checkbox" required/> Richiedo di accedere a informazioni sul mio corpo.</label><button>INVIA RICHIESTA</button></form><p id="reply" role="status"></p><p>Riferimento normativo da identificare. Non è un servizio pubblico reale.</p></section>
+<footer>per non dimenticare :)</footer>
+<script>
+const canvas=document.querySelector<HTMLCanvasElement>('#soil')!;
+const ctx=canvas.getContext('2d')!;
+const rate=document.querySelector<HTMLInputElement>('#rate')!;
+const area=document.querySelector<HTMLOutputElement>('#area')!;
+let last=performance.now(),total=0,painted=0,cells:number[]=[];
+function reset(){total=0;painted=0;last=performance.now();cells=Array.from({length:57600},(_,i)=>i);for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}ctx.fillStyle='#9bbd43';ctx.fillRect(0,0,320,180);}
+reset();
+function frame(t:number){total+=Math.min(0.1,(t-last)/1000)*Math.max(0,Math.min(100,Number(rate.value)||0));last=t;area.value=total.toFixed(1)+' m²';ctx.fillStyle='#999';while(painted<Math.min(cells.length,Math.floor(total))){const i=cells[painted++];ctx.fillRect(i%320,Math.floor(i/320),1,1);}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);document.querySelector('#reset')!.addEventListener('click',reset);
+const number=document.querySelector<HTMLInputElement>('#number')!,dots=document.querySelector('#dots')!;
+function draw(){dots.replaceChildren(...Array.from({length:Math.max(0,Math.min(500,Math.floor(Number(number.value)||0)))},()=>document.createElement('i')));}
+number.addEventListener('input',draw);draw();
+document.querySelector('#request')!.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#reply')!.textContent='ERROR 403 — In attesa di autorizzazione. (Finzione satirica)';});
+</script>
+<style>
+:global(*){box-sizing:border-box}body{margin:0;padding:20px;background:#ff65b6;color:#111;font-family:monospace}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}h1{font:900 clamp(32px,8vw,100px)/1 Arial,sans-serif;overflow-wrap:anywhere}section{padding:20px;margin:20px 0;background:#111;color:#d5ff43}canvas{width:100%;max-width:640px;display:block;image-rendering:pixelated;margin:16px 0}output{font-size:32px}button,input{font:inherit;margin:8px;padding:8px;max-width:100%}input[type=number]{width:90px}.memorial{color:#ff65b6}.bureau{background:#c2caff;color:#111}#dots{display:grid;grid-template-columns:repeat(13,1fr);gap:10px;max-width:400px}#dots :global(i){width:8px;height:8px;background:currentColor;border-radius:50%}footer{padding:20px 0}
+</style></body></html>

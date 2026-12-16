@@ -1,0 +1,6 @@
+---
+/* Demo portals; each URL can be written to a distinct NFC tag later. */
+export function getStaticPaths(){ return Array.from({length:10},(_,i)=>({params:{id:String(i+1).padStart(2,'0')}})); }
+const { id } = Astro.params;
+---
+<html lang="it"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ICE_BALL / {id}</title><meta http-equiv="refresh" content="0;url=/" /></head><body><p>Connecting portal {id}... <a href="/">Enter calendar</a></p><script>location.replace('/'+location.search);</script></body></html>
