@@ -1,0 +1,31 @@
+---
+import Stellar from '../layouts/Stellar.astro';
+---
+<Stellar page="portal" title="Portal — TAP ME w/love">
+<div class="eyebrow"><span>♡ PORTAL</span></div>
+<h1>Cose belle.</h1>
+<div class="letter">
+<p>Ciao,</p>
+<p>attraverso questo piccolo portale siamo in connessione.</p>
+<p>Durante le feste, nei momenti di difficoltà emotiva, avvicinati a questo dispositivo per tornare alla realtà dell’anno che è stato e trovare spunti curiosi e fonti attendibili con cui aprire nuove discussioni a tavola, con amici e parenti.</p>
+<p>Se ancora non fosse sufficiente, e dovessi sentirne il bisogno, torna su questa pagina nei prossimi giorni.</p>
+<p>Non posso promettertelo, ma spero che tu possa trovarci delle cose belle.</p>
+<p>Con affetto,<br/>Micol</p>
+</div>
+<section class="messages"><h2>Messaggi</h2><p id="message-status" class="micro" aria-live="polite">Caricamento…</p><div id="messages"></div><button id="refresh" type="button">↻ AGGIORNA</button></section>
+</Stellar>
+<script>
+const status=document.getElementById('message-status')!, list=document.getElementById('messages')!, refresh=document.getElementById('refresh') as HTMLButtonElement;
+const remote='https://raw.githubusercontent.com/Micula1312/ice-ball/refs/heads/feat/stellar-portal/public/portal-messages.txt';
+const fallback=import.meta.env.BASE_URL.replace(/\/$/,'')+'/portal-messages.txt';
+async function load(){
+ refresh.disabled=true;status.textContent='Caricamento…';let cached=false;
+ try{
+  let res:Response;try{res=await fetch(remote+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error('remote')}catch{cached=true;res=await fetch(fallback,{cache:'no-store'});if(!res.ok)throw Error('fallback')}
+  const raw=await res.text();const blocks=raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
+  list.replaceChildren(...blocks.map(m=>{const a=document.createElement('article');a.className='message';const t=document.createElement('time');t.textContent=m.date;t.dateTime=m.date.replace(' ','T');const p=document.createElement('p');p.textContent=m.text;a.append(t,p);return a}));
+  status.textContent=cached?'Versione salvata nell’ultima pubblicazione.':blocks.length?'Ultimi messaggi':'Non ci sono ancora messaggi. A presto :)';
+ }catch{status.textContent='Connessione non disponibile. Riprova.'}finally{refresh.disabled=false;}
+}
+refresh.addEventListener('click',load);load();
+</script>

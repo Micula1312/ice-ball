@@ -1,0 +1,11 @@
+---
+import Stellar from '../layouts/Stellar.astro';
+import facts from '../data/fragments.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const published=facts.filter(f=>f.published);
+---
+<Stellar page="archive" title="Index — TAP ME w/love">
+<div class="eyebrow"><span>ARCHIVIO / 2026</span><span>{published.length} FRAMMENTI</span></div>
+<h1>Index</h1><p class="index-intro">Momenti epici e tragici della società italiana.</p>
+<ol class="index-list">{published.map(f=><li><a href={base+'?id='+f.id}><span class="index-meta">{f.id}</span><div><strong>{f.title}</strong><em>{f.question}</em><span class="index-meta">{f.category} / {f.date}</span></div><span aria-hidden="true">↗</span></a></li>)}</ol>
+</Stellar>

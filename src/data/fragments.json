@@ -1,0 +1,620 @@
+[
+  {
+    "id": "01",
+    "title": "Consumo di suolo",
+    "question": "Quanto spazio abbiamo perso?",
+    "category": "Ecologia / Territorio",
+    "date": "27.10.2026",
+    "text": "Il rapporto SNPA 2026 misura 102,4 km² di nuove coperture artificiali nel 2025, il 22,5% in più rispetto all’anno precedente. In media sono 3,2 m² al secondo; 7,5 km² sono invece tornati a essere suolo non consumato.",
+    "note": "Rapporto 2026, dati 2025. La visualizzazione usa il ritmo medio lordo, non una misurazione in diretta.",
+    "stat": "3,2",
+    "unit": "m²/s",
+    "visual": "soil",
+    "metrics": [
+      [
+        "102,4 km²",
+        "Nuove coperture artificiali"
+      ],
+      [
+        "+22,5%",
+        "Rispetto al 2024"
+      ]
+    ],
+    "sources": [
+      [
+        "SNPA • Rapporto 2026",
+        "https://www.snpambiente.it/notizie/temi/suolo/consumo-di-suolo-ecosistemi-urbani-e-stato-del-territorio-edizione-2026/"
+      ],
+      [
+        "Rapporto, sezione dati nazionali",
+        "https://www.reteambiente.it/repository/normativa/64900_snpa_rapporto_consumo_suolo_2026_compressed.pdf#page=37"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "02",
+    "title": "Femminicidi",
+    "question": "Quante assenze può contenere un anno?",
+    "category": "Corpi / Diritti",
+    "date": "08.12.2026",
+    "text": "L’Osservatorio nazionale di Non Una Di Meno registra 78 femminicidi e 94 decessi complessivamente monitorati nel 2026, inclusi sette casi ancora in accertamento. Riporta anche almeno 121 tentati femminicidi.",
+    "note": "Rilevazione al 8 dicembre, non consuntivo dell’anno. La classificazione dell’osservatorio è distinta da quella del Viminale.",
+    "stat": "78",
+    "unit": "femminicidi",
+    "visual": "dots",
+    "metrics": [
+      [
+        "94",
+        "Casi complessivi monitorati"
+      ],
+      [
+        "121",
+        "Tentati femminicidi, almeno"
+      ]
+    ],
+    "sources": [
+      [
+        "Osservatorio nazionale NUDM • dati e nomi",
+        "https://osservatorionazionale.nonunadimeno.net/anno/2026/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "03",
+    "title": "Educazione sessuale",
+    "question": "Chi decide cosa possiamo sapere del nostro corpo?",
+    "category": "Corpi / Scuola",
+    "date": "07.07.2026",
+    "text": "Entra in vigore la legge 104/2026: il consenso preventivo dei genitori o degli studenti maggiorenni è richiesto per le attività scolastiche sulla sessualità. Per infanzia e primaria la legge esclude queste attività, fatte salve le indicazioni nazionali.",
+    "note": "Il testo riguarda la legge approvata sul consenso, non un presunto rigetto dell’educazione sessuale obbligatoria.",
+    "stat": "104/2026",
+    "unit": "legge",
+    "visual": "law",
+    "metrics": [],
+    "sources": [
+      [
+        "Gazzetta Ufficiale • testo integrale",
+        "https://www.gazzettaufficiale.it/eli/id/2026/06/22/26G00121/SG"
+      ],
+      [
+        "Normattiva • articolo 1",
+        "https://www.normattiva.it/eli/id/2026/06/22/26G00121/ORIGINAL"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "04",
+    "title": "Abderrahim Fakir",
+    "question": "Quali responsabilità restano da accertare?",
+    "category": "Cronaca / Diritti",
+    "date": "19.07.2026",
+    "text": "Abderrahim Fakir, 42 anni, muore durante un intervento di polizia al Pilastro, Bologna. La consulenza della Procura riportata a ottobre individua un’insufficienza respiratoria acuta e più fattori, tra cui intossicazione, cardiopatia, agitazione e posizione prona.",
+    "note": "Le interpretazioni delle parti divergono. Il 12 novembre Rai riferisce che gli accertamenti sono stati prorogati fino al 20 dicembre; non si attribuiscono responsabilità definitive.",
+    "stat": "19.07",
+    "unit": "Bologna",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "Rai TGR • la consulenza",
+        "https://www.rainews.it/tgr/emiliaromagna/articoli/2026/10/fakir-i-periti-della-procura-lo-schiacciamento-e-stata-concausa-della-morte-5fd3a904-2dfc-4fe1-91f5-99c3579be1da.html"
+      ],
+      [
+        "Rai TGR • aggiornamento del 12 novembre",
+        "https://www.rainews.it/tgr/emiliaromagna/articoli/2026/11/morte-fakir-un-mese-in-piu-per-le-indagini-7a54ac84-dc52-4f65-8dd8-66129e6efea8.html"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "05",
+    "title": "Alessandro Ingusci",
+    "question": "Quanto costa avere un posto nel mondo?",
+    "category": "Cronaca / Abitare",
+    "date": "23.11.2026",
+    "text": "Alessandro Ingusci, studente di Fisica di 58 anni, viene trovato morto nella tenda in cui viveva alla Sapienza di Roma. Aveva denunciato la propria precarietà abitativa. Dopo la sua morte si riapre la mobilitazione per il diritto allo studio e alla casa.",
+    "note": "La cronaca non accerta un nesso causale tra la precarietà e il decesso.",
+    "stat": "23.11",
+    "unit": "Roma",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "ANSA • Cronaca del 24 novembre",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/11/23/dramma-alla-sapienza-a-roma-58enne-trovato-morto-in-tenda_83980849-c237-4b60-8612-fcc00916ecd4.html"
+      ],
+      [
+        "ANSA • La protesta e il contesto",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/11/24/lo-studente-trovato-senza-vita-in-tenda-scriveva-moriro-per-lindifferenza_42e0bff2-d6df-4ea9-9197-eba185aac4e1.html"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "06",
+    "title": "Il corteo del 12 dicembre",
+    "question": "Quanto spazio rimane al dissenso?",
+    "category": "Piazza / Diritti",
+    "date": "12.12.2026",
+    "text": "A Roma il corteo promosso da USB, studenti e movimenti contro carovita e riarmo viene segnato da cariche e idranti della polizia. ANSA riferisce anche lanci di oggetti e petardi da parte di alcuni manifestanti. Il 15 dicembre un’interrogazione in Senato chiede chiarimenti sull’uso della forza.",
+    "note": "La fonte parlamentare riporta denunce e richieste di accertamento, non conclusioni giudiziarie.",
+    "stat": "12.12",
+    "unit": "Roma",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "ANSA • cronaca",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/12/12/corteo-a-roma-contro-il-carovita-e-il-riarmo.-tensione-con-la-polizia-usati-gli_91e8bab2-27cb-4056-a260-59aa847aa792.html"
+      ],
+      [
+        "Senato • interrogazione del 15 dicembre",
+        "https://www.senato.it/show-doc?id=1532186&idoggetto=0&leg=19&part=doc_dc-allegatob_ab-sezionetit_icrdrs-atto_403617&tipodoc=Resaula"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "07",
+    "title": "Dopo lo sgombero",
+    "question": "Dove vanno le comunità quando scompaiono i loro spazi?",
+    "category": "Territorio / Spazi sociali",
+    "date": "11.12.2026",
+    "text": "A quasi un anno dallo sgombero di Askatasuna, avvenuto il 18 dicembre 2025, la sede torinese resta presidiata. Nel dicembre 2026 gli attivisti annunciano una nuova mobilitazione per ricordare lo spazio e le vertenze dell’anno.",
+    "note": "L’evento archiviato è l’annuncio del 2026, non lo sgombero del 2025. La mobilitazione annunciata non è ancora avvenuta al 16 dicembre.",
+    "stat": "2025 → 2026",
+    "unit": "Torino",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "ANSA • 11 dicembre 2026",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/12/11/askatasuna-corteo-a-torino-a-un-anno-dallo-sgombero-del-centro-sociale_f42e8e04-2658-419b-a6f5-dcf69aceac5b.html"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "08",
+    "title": "Esportazioni di armamenti",
+    "question": "Dove finiscono le armi che produciamo?",
+    "category": "Guerra / Economia",
+    "date": "25.03.2026",
+    "text": "La relazione annuale trasmessa al Parlamento quantifica in 9,164 miliardi di euro le autorizzazioni per movimentazioni in uscita del 2025, rispetto a 7,691 miliardi nel 2024.",
+    "note": "Valori delle autorizzazioni, non delle consegne effettive; relazione 2026 su dati 2025.",
+    "stat": "+19,14%",
+    "unit": "movimentazioni autorizzate in uscita",
+    "visual": "bars",
+    "metrics": [
+      [
+        "7,691 mld €",
+        "2024"
+      ],
+      [
+        "9,164 mld €",
+        "2025"
+      ]
+    ],
+    "sources": [
+      [
+        "Senato • dossier n. 106",
+        "https://www.senato.it/show-doc?id=1503866&idoggetto=0&leg=19&part=dossier_dossier1&tipodoc=DOSSIER"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "09",
+    "title": "CPR",
+    "question": "Che forma ha un confine?",
+    "category": "Migrazione / Diritti",
+    "date": "02.10.2026",
+    "text": "ActionAid e Università di Bari registrano 6.835 ingressi nei CPR italiani nel 2025 e 1.732 rimpatri preceduti da trattenimento. Questi ultimi erano 3.154 nel 2022, pur con meno ingressi.",
+    "note": "Rapporto pubblicato nel 2026, dati fino al 2025. Il rapporto rimpatri/ingressi è un indicatore aggregato, non il tracciamento di singole persone.",
+    "stat": "25,3%",
+    "unit": "rapporto rimpatri / ingressi 2025",
+    "visual": "ratio",
+    "metrics": [
+      [
+        "6.835",
+        "Ingressi 2025"
+      ],
+      [
+        "1.732",
+        "Rimpatri dai CPR"
+      ]
+    ],
+    "sources": [
+      [
+        "ActionAid / UniBari • Espulsioni",
+        "https://www.actionaid.it/press-area/piu-detenzione-meno-rimpatri-cpr/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "10",
+    "title": "Spesa militare",
+    "question": "In quale futuro stiamo investendo?",
+    "category": "Guerra / Bilancio",
+    "date": "2026",
+    "text": "Il Documento programmatico pluriennale 2026–2028 indica un bilancio ordinario della Difesa di 32,416 miliardi di euro per il 2026, contro 31,298 nel 2025. La stima secondo i criteri NATO è invece di 48,31 miliardi.",
+    "note": "Bilancio ordinario e stima NATO hanno perimetri diversi; non sommarli.",
+    "stat": "+3,6%",
+    "unit": "bilancio ordinario della Difesa",
+    "visual": "bars",
+    "metrics": [
+      [
+        "31,298 mld €",
+        "2025"
+      ],
+      [
+        "32,416 mld €",
+        "2026"
+      ]
+    ],
+    "sources": [
+      [
+        "Ministero della Difesa • DPP 2026–28",
+        "https://www.difesa.it/assets/allegati/30714/dpp_2026_2028_firmato_web_pag_aff_12-11-2026.pdf#page=44"
+      ],
+      [
+        "Camera • spesa NATO",
+        "https://temi.camera.it/leg19/temi/le-spese-per-la-difesa-in-ambito-nato_d_d_d"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "11",
+    "title": "Centri in Albania",
+    "question": "Quanto costa delocalizzare un confine?",
+    "category": "Migrazione / Bilancio",
+    "date": "2026",
+    "text": "Il rapporto ActionAid e UniBari ricostruisce per il 2025 un indicatore di spesa detentiva per rimpatrio di circa 68.116 euro a Gjadër, più di quattro volte quello di Ponte Galeria (16.568 euro).",
+    "note": "L’indicatore divide le spese ricostruite per il numero dei rimpatri: non è il costo marginale effettivo di ciascuno; non include tutti i trasporti.",
+    "stat": "4,1×",
+    "unit": "rapporto fra gli indicatori",
+    "visual": "bars",
+    "metrics": [
+      [
+        "16.568 €",
+        "Ponte Galeria"
+      ],
+      [
+        "68.116 €",
+        "Gjadër"
+      ]
+    ],
+    "sources": [
+      [
+        "ActionAid • focus Gjadër / Ponte Galeria",
+        "https://www.actionaid.it/press-area/prefettura-di-roma/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "12",
+    "title": "Salari reali",
+    "question": "Quanto vale un’ora della nostra vita?",
+    "category": "Lavoro / Economia",
+    "date": "2026",
+    "text": "Secondo l’OCSE nel primo trimestre 2026 i salari reali italiani erano ancora inferiori del 6,1% rispetto al primo trimestre 2021, pur essendo cresciuti dell’1,3% rispetto a un anno prima.",
+    "note": "Il confronto tiene conto dell’inflazione; la variazione annua e quella quinquennale descrivono periodi diversi.",
+    "stat": "−6,1%",
+    "unit": "salari reali dal primo trimestre 2021",
+    "visual": "bars",
+    "metrics": [
+      [
+        "100",
+        "2021 · indice"
+      ],
+      [
+        "93,9",
+        "2026 · indice"
+      ]
+    ],
+    "sources": [
+      [
+        "OCSE • Prospettive dell’occupazione 2026, Italia",
+        "https://www.oecd.org/it/publications/prospettive-dell-occupazione-ocse-2026_7110bbbd-it/italia_5798d4c8-it.html"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "13",
+    "title": "Sanità pubblica",
+    "question": "Quanto tempo possiamo aspettare?",
+    "category": "Welfare / Salute",
+    "date": "2026",
+    "text": "Il rapporto BES 2026 indica che nel 2025 il 9,6% della popolazione ha rinunciato a visite o accertamenti sanitari. Tra le ragioni, attese e costi. Nel 2024 il valore era 9,9%.",
+    "note": "Il dato mostra una lieve diminuzione rispetto al 2024, ma resta superiore all’8,1% del 2017.",
+    "stat": "9,6%",
+    "unit": "rinuncia a prestazioni nel 2025",
+    "visual": "ratio",
+    "metrics": [
+      [
+        "9,9%",
+        "2024"
+      ],
+      [
+        "9,6%",
+        "2025"
+      ]
+    ],
+    "sources": [
+      [
+        "Rapporto BES 2026 • tabella qualità dei servizi",
+        "https://www.dirittietuteleanziani.it/Bes-2026.pdf#page=200"
+      ],
+      [
+        "Istat • BES 2024",
+        "https://www.istat.it/wp-content/uploads/2025/11/12-Qualita-dei-servizi.pdf#page=6"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "14",
+    "title": "Scuola pubblica",
+    "question": "Quale futuro stiamo preparando?",
+    "category": "Scuola / Welfare",
+    "date": "27.11.2026",
+    "text": "Il testo pubblicato in Gazzetta indica 669.075 posti dell’organico dell’autonomia docente (sostegno escluso) nel 2026/27 e 660.325 dal 2031/32, con adeguamenti legati all’andamento demografico.",
+    "note": "Si tratta di consistenze previste, non di licenziamenti o posti di sostegno.",
+    "stat": "−8.750",
+    "unit": "posti previsti tra 2026/27 e 2031/32",
+    "visual": "bars",
+    "metrics": [
+      [
+        "669.075",
+        "2026/27"
+      ],
+      [
+        "660.325",
+        "2031/32"
+      ]
+    ],
+    "sources": [
+      [
+        "Gazzetta Ufficiale • 27 novembre 2026",
+        "https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20261127&edizione=0&estensione=pdf&numeroGazzetta=277&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU#page=89"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "15",
+    "title": "Diritto di manifestare",
+    "question": "Quando il dissenso diventa un problema di sicurezza?",
+    "category": "Diritti / Legislazione",
+    "date": "25.04.2026",
+    "text": "Il decreto-legge 23/2026, convertito dalla legge 54/2026, introduce l’accompagnamento e il trattenimento negli uffici di polizia fino a 12 ore per accertamenti, in presenza di specifici presupposti, in occasione di manifestazioni pubbliche.",
+    "note": "Non equivale a un potere generalizzato di trattenere chiunque manifesti. Consultare il testo e le condizioni applicative.",
+    "stat": "12",
+    "unit": "ore massime",
+    "visual": "clock",
+    "metrics": [],
+    "sources": [
+      [
+        "Normattiva • legge 54/2026",
+        "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=26G00078&atto.dataPubblicazioneGazzetta=2026-04-24"
+      ],
+      [
+        "Camera • dossier sulle disposizioni",
+        "https://documenti.camera.it/leg19/dossier/testi/AC0530.htm"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "16",
+    "title": "Sorveglianza",
+    "question": "Chi osserva chi?",
+    "category": "Tecnologia / Diritti",
+    "date": "04.08.2026",
+    "text": "Il Consiglio dei ministri approva definitivamente un decreto legislativo che disciplina, tra l’altro, l’integrazione dell’AI per il riconoscimento facciale a posteriori in sistemi di videosorveglianza già autorizzati dalla legge per il contrasto dei reati.",
+    "note": "La scheda riguarda riconoscimento successivo agli eventi, non un’autorizzazione indiscriminata al riconoscimento biometrico in tempo reale.",
+    "stat": "04.08",
+    "unit": "riconoscimento a posteriori",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "Conferenza Stato-Città • disciplina",
+        "https://www.conferenzastatocitta.gov.it/home/approfondimenti/tematiche-di-interesse/videosorveglianza-negli-enti-locali/videosorveglianza-per-finalita-di-polizia-e-utilizzo-di-sistemi-di-intelligenza-artificiale/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "17",
+    "title": "Crisi abitativa",
+    "question": "Chi può ancora permettersi di abitare una città?",
+    "category": "Abitare / Economia",
+    "date": "04.12.2026",
+    "text": "Il Censis stima che il 16,4% delle famiglie italiane si trovi nella fascia che fatica a sostenere gli affitti di mercato ma non può accedere all’edilizia residenziale pubblica. Tra questa fascia, nelle città più costose molte famiglie non raggiungono neanche la soglia per un affitto calmierato.",
+    "note": "Le percentuali territoriali citate nel rapporto si riferiscono alla fascia considerata e non a tutte le famiglie.",
+    "stat": "16,4%",
+    "unit": "famiglie nella fascia grigia",
+    "visual": "ratio",
+    "metrics": [],
+    "sources": [
+      [
+        "Censis • Rapporto 2026, Territorio e reti",
+        "https://www.censis.it/il-capitolo-territorio-e-reti-del-60-rapporto-censis-sulla-situazione-sociale-del-paese-2026/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "18",
+    "title": "PNRR",
+    "question": "Quanto manca al completamento?",
+    "category": "Bilancio / Istituzioni",
+    "date": "10.12.2026",
+    "text": "Un atto parlamentare richiama la relazione semestrale della Corte dei conti del 27 maggio 2026: secondo le stime delle amministrazioni, circa 24,2 miliardi di euro relativi a 66 misure saranno spesi oltre il 2026.",
+    "note": "Spesa prevista dopo il 2026 non equivale automaticamente a fondi persi; alcuni strumenti finanziari sono progettati per proseguire oltre il calendario europeo.",
+    "stat": "24,2 mld €",
+    "unit": "spesa stimata oltre il 2026",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "Senato • resoconto del 10 dicembre",
+        "https://www.senato.it/show-doc?id=0&idoggetto=0&leg=0&part=doc_dc-allegatob_ab-sezionetit_m-atto_100203&tipodoc=hotresaula"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "19",
+    "title": "Ponte sullo Stretto",
+    "question": "Quanto costa un’infrastruttura prima di esistere?",
+    "category": "Infrastrutture / Bilancio",
+    "date": "2026",
+    "text": "Il DL 32/2026 ridefinisce l’iter dopo i rilievi della Corte dei conti. La Camera documenta lo spostamento di 2,787 miliardi di euro dal periodo 2026–29 al 2030–34. Ad agosto il progetto ottiene il via libera alla successiva fase di progettazione esecutiva.",
+    "note": "Le risorse rimodulate non rappresentano spese già sostenute. La società stima il costo complessivo in 13,532 miliardi.",
+    "stat": "2,787 mld €",
+    "unit": "risorse riprogrammate",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "Camera • SILOS, scheda infrastruttura",
+        "https://silos.infrastrutturestrategiche.it/Home/Scheda/1010"
+      ],
+      [
+        "Stretto di Messina • cronologia del progetto",
+        "https://strettodimessina.it/web/il-progetto-definitivo/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "20",
+    "title": "Bibliografie inesistenti",
+    "question": "Chi verifica le informazioni generate dalle macchine?",
+    "category": "AI / Paradossi",
+    "date": "01.09.2026",
+    "text": "Un’inchiesta del Guardian individua almeno 39 contributi alle inchieste parlamentari australiane con riferimenti bibliografici apparentemente inventati. L’analisi confronta le citazioni con banche dati accademiche e verifica manualmente i casi segnalati.",
+    "note": "Non prova che tutti i documenti siano stati interamente generati dall’AI. Caso internazionale.",
+    "stat": "39",
+    "unit": "contributi segnalati, almeno",
+    "visual": "citation",
+    "metrics": [],
+    "sources": [
+      [
+        "The Guardian • metodologia e inchiesta",
+        "https://www.theguardian.com/australia-news/2026/sep/01/how-misinformation-ai-hallucinations-infiltrating-australian-parliament"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "21",
+    "title": "Propaganda e statistiche",
+    "question": "Cosa succede quando i numeri contraddicono gli annunci?",
+    "category": "Economia / Paradossi",
+    "date": "23.09.2026",
+    "text": "Reuters riferisce che Istat ha confermato il deficit italiano del 2025 al 3,1% del PIL mentre il governo si attendeva una revisione al ribasso. Per il 2026 l’obiettivo restava inferiore alla soglia europea del 3%.",
+    "note": "Il 3,1% riguarda il 2025; l’obiettivo 2026 non è un dato consuntivo.",
+    "stat": "3,1%",
+    "unit": "deficit 2025",
+    "visual": "bars",
+    "metrics": [
+      [
+        "3%",
+        "Soglia UE"
+      ],
+      [
+        "3,1%",
+        "Deficit 2025"
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters • 23 settembre 2026",
+        "https://www.reuters.com/business/italy-sticks-with-commitment-keep-2026-deficit-below-eu-3-gdp-ceiling-2026-09-23/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "22",
+    "title": "Transizione 5.0",
+    "question": "Che cosa stiamo realmente trasformando?",
+    "category": "Ecologia / Economia",
+    "date": "27.11.2026",
+    "text": "Il MIMIT pubblica un decreto per erogare contributi ad aziende con investimenti tecnicamente regolari ma rimaste senza accesso alle risorse del Piano Transizione 5.0. Il provvedimento indica 197,7 milioni disponibili nel triennio 2026–28 per gli investimenti ammissibili in autoproduzione rinnovabile.",
+    "note": "Il decreto è una misura successiva all’esaurimento delle risorse, non un dato sull’effettiva decarbonizzazione.",
+    "stat": "197,7 mln €",
+    "unit": "risorse del contributo 2026–28",
+    "visual": "none",
+    "metrics": [],
+    "sources": [
+      [
+        "MIMIT • decreto 22 ottobre 2026",
+        "https://www.mimit.gov.it/it/normativa/decreti-ministeriali/decreto-ministeriale-22-ottobre-2026-transizione-5-0-modalita-di-erogazione-del-contributo"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "23",
+    "title": "La lunghezza della gonna",
+    "question": "La realtà ha ancora bisogno della satira?",
+    "category": "Corpi / Paradossi",
+    "date": "21.09.2026",
+    "text": "Il ministro degli Esteri Antonio Tajani associa l’affidabilità di una donna al suo essere meno appariscente e alla lunghezza della gonna. Dopo le polemiche si scusa con chi si è sentito offeso, sostenendo di essere stato frainteso.",
+    "note": "Il misuratore è satira della dichiarazione, non un indicatore reale.",
+    "stat": "",
+    "unit": "",
+    "visual": "skirt",
+    "metrics": [],
+    "sources": [
+      [
+        "Corriere • dichiarazioni e scuse",
+        "https://roma.corriere.it/notizie/cronaca/26_settembre_21/tajani-frasi-donne-scuse-e22d545a-0557-406f-960e-19bc86f9fxlk_amp.shtml"
+      ],
+      [
+        "Il Fatto Quotidiano • le reazioni",
+        "https://www.ilfattoquotidiano.it/2026/09/21/tajani-frasi-sessiste-donne-gonna-notizie/8513275/"
+      ]
+    ],
+    "published": true
+  },
+  {
+    "id": "24",
+    "title": "Il referendum sulla giustizia",
+    "question": "Cosa succede quando ci organizziamo?",
+    "category": "Piazza / Comunità",
+    "date": "22–23.03.2026",
+    "text": "Al referendum costituzionale del 22 e 23 marzo la proposta di revisione dell’ordinamento giurisdizionale e di istituzione della Corte disciplinare viene respinta. Il No prevale con circa il 53% dei voti validi complessivi, considerando anche l’estero.",
+    "note": "Referendum confermativo, senza quorum di partecipazione. L’esito sfavorevole è formalmente accertato dalla Cassazione e pubblicato in Gazzetta Ufficiale.",
+    "stat": "≈53%",
+    "unit": "voti per il No",
+    "visual": "ratio",
+    "metrics": [],
+    "sources": [
+      [
+        "Ministero dell’Interno • referendum 2026",
+        "https://www.interno.gov.it/it/speciali/referendum-22-e-23-marzo-2026"
+      ],
+      [
+        "Gazzetta Ufficiale • esito accertato",
+        "https://gazzettaufficiale.biz/atti/2026/20260113/26A02490.htm"
+      ],
+      [
+        "Corriere • risultati Italia ed estero",
+        "https://www.corriere.it/elezioni/2026/referendum-giustizia/risultati-italia-estero/"
+      ]
+    ],
+    "published": true
+  }
+]
