@@ -1,6 +1,6 @@
 # TAP ME w/love — ICE BALL 2026
 
-A small NFC souvenir from 2026 by Micol Gelsi. Edition of 20.
+A small NFC souvenir from 2026 by Micol Gelsi. Edition of 20 + 1 for IUNO.
 
 ## Production branch
 `feat/stellar-portal` — Astro, TypeScript, CSS and Canvas. No 3D runtime.
