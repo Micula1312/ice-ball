@@ -33,7 +33,7 @@ the hosting file manager.
 
 - NFC entry (permanent): https://thearchiveoftheuntamed.xyz/ice-ball/
 - The former /ice-ball/archive/ URL redirects to the portal; no public index is exposed.
-- Each NFC entry or page reload chooses a different random fragment from the one last viewed. Only the bottom “Cambia frammento” button selects another fragment without reloading; there is no index, header random navigation or copy-link button. Legacy direct fragment links are accepted once, then the id is removed from the URL.
+- Each NFC entry or page reload chooses a different random fragment from the one last viewed. Only the bottom “Tap to explode” button selects another fragment without reloading; there is no index, header random navigation or copy-link button. Legacy direct fragment links are accepted once, then the id is removed from the URL.
 - Public portal: /ice-ball/portal/
 - Author interface: /ice-ball/admin/
 - Legacy /ice-ball/p/01/ through /ice-ball/p/20/ redirect to the NFC entry.
