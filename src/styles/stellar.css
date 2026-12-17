@@ -97,11 +97,11 @@ h3 { margin: 0 0 5px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .index-meta { color: var(--muted); }
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .pagination span { font-size: 11px; color: var(--muted); }
-.letter { max-width: 620px; font: italic 400 clamp(17px, 2.2vw, 23px)/1.45 var(--serif); color: var(--pink); }
-.letter p { margin: 0 0 1em; }
+.letter { max-width: 620px; font: italic 400 clamp(17px, 2.2vw, 23px)/1.22 var(--serif); color: var(--pink); }
+.letter p { margin: 0 0 .58em; }
 .messages { max-width: 620px; margin: 30px 0; }
 .message { border-top: 1px solid var(--line); padding: 12px 0; }
-.message p { font: italic 17px/1.42 var(--serif); color: var(--pink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message p { font: italic 17px/1.25 var(--serif); color: var(--pink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .message time { font-size: 11px; color: var(--muted); }
 .footer { border-top: 1px solid var(--line); padding-top: 7px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .footer em { color: var(--pink); font: italic 15px/1.1 var(--serif); text-align: right; }
