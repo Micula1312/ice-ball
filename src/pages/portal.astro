@@ -18,14 +18,22 @@ import Stellar from '../layouts/Stellar.astro';
 const status=document.getElementById('message-status')!, list=document.getElementById('messages')!, refresh=document.getElementById('refresh') as HTMLButtonElement;
 const remote='https://raw.githubusercontent.com/Micula1312/ice-ball/refs/heads/feat/stellar-portal/public/portal-messages.txt';
 const fallback=import.meta.env.BASE_URL.replace(/\/$/,'')+'/portal-messages.txt';
+const key='ice-ball-local-portal-messages';
 async function load(){
  refresh.disabled=true;status.textContent='Caricamento…';let cached=false;
  try{
-  let res:Response;try{res=await fetch(remote+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error('remote')}catch{cached=true;res=await fetch(fallback,{cache:'no-store'});if(!res.ok)throw Error('fallback')}
-  const raw=await res.text();const blocks=raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
+  let raw:string;
+  if(import.meta.env.DEV){raw=localStorage.getItem(key)||'';}
+  else {
+    let res:Response;try{res=await fetch(remote+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error('remote')}catch{cached=true;res=await fetch(fallback,{cache:'no-store'});if(!res.ok)throw Error('fallback')}
+    raw=await res.text();
+  }
+  const blocks=raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
   list.replaceChildren(...blocks.map(m=>{const a=document.createElement('article');a.className='message';const t=document.createElement('time');t.textContent=m.date;t.dateTime=m.date.replace(' ','T');const p=document.createElement('p');p.textContent=m.text;a.append(t,p);return a}));
-  status.textContent=cached?'Versione salvata nell’ultima pubblicazione.':blocks.length?'Ultimi messaggi':'Non ci sono ancora messaggi. A presto :)';
+  status.textContent=import.meta.env.DEV?(blocks.length?'Messaggi di prova · visibili solo in questo browser':'Nessun messaggio di prova.'):cached?'Versione salvata nell’ultima pubblicazione.':blocks.length?'Ultimi messaggi':'Non ci sono ancora messaggi. A presto :)';
  }catch{status.textContent='Connessione non disponibile. Riprova.'}finally{refresh.disabled=false;}
 }
-refresh.addEventListener('click',load);load();
+refresh.addEventListener('click',load);
+if(import.meta.env.DEV)window.addEventListener('storage',e=>{if(e.key===key)load();});
+load();
 </script>
