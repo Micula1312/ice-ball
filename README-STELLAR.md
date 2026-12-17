@@ -9,7 +9,7 @@ Branch feat/stellar-portal. Candy remains on feat/advent-scratch-v01.
 - Public index: /ice-ball/archive/
 - Public portal: /ice-ball/portal/
 - Author interface: /ice-ball/admin/
-- Production publishing uses WordPress's existing login, administrator capability and a session-bound nonce. The API expects wp-load.php one directory above ice-ball and stores public messages in the WordPress option ice_ball_portal_messages_v1. No separate database or credentials are required. The source PHP must execute on the host. A static GitHub Pages deployment cannot publish live messages.
+- Production publishing uses WordPress's existing login, administrator capability and a session-bound nonce. The API expects WordPress at ../wp/wp-load.php relative to ice-ball and stores public messages in the WordPress option ice_ball_portal_messages_v1. No separate database or credentials are required. The source PHP must execute on the host. A static GitHub Pages deployment cannot publish live messages.
 - After uploading, verify /ice-ball/portal-api.php?action=messages returns JSON with success:true and a messages array. In a private browser confirm admin requests login; then log in as administrator and publish a test message, checking it from a separate browser. Do not enter private details in public messages.
 - If the live API is unavailable, the public portal explicitly displays the saved-message fallback; the production admin never claims to publish successfully without API confirmation.
 - Data: src/data/fragments.json, only published items enter random/index. All media optional; add only with rights. Recheck all current data before public release.
