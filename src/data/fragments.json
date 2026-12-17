@@ -274,19 +274,19 @@
     "question": "Quanto costa delocalizzare un confine?",
     "category": "Migrazione / Bilancio",
     "date": "2026",
-    "text": "Il rapporto ActionAid e UniBari ricostruisce per il 2025 un indicatore di spesa detentiva per rimpatrio di circa 68.116 euro a Gjadër, più di quattro volte quello di Ponte Galeria (16.568 euro).",
-    "note": "L’indicatore divide le spese ricostruite per il numero dei rimpatri: non è il costo marginale effettivo di ciascuno; non include tutti i trasporti.",
+    "text": "Nel 2025, secondo ActionAid e l’Università di Bari, la spesa detentiva rapportata a ogni rimpatrio è stata di 68.116 euro nel CPR italiano di Gjadër, in Albania, contro 16.568 euro nel CPR di Ponte Galeria, a Roma. Oltre quattro volte tanto.",
+    "note": "L’indicatore divide le spese detentive per il numero dei rimpatri (59 in Albania, 165 a Roma). Per Gjadër non include i trasferimenti dall’Italia e i rientri.",
     "stat": "4,1×",
     "unit": "rapporto fra gli indicatori",
     "visual": "bars",
     "metrics": [
       [
         "16.568 €",
-        "Ponte Galeria"
+        "Ponte Galeria, Roma"
       ],
       [
         "68.116 €",
-        "Gjadër"
+        "Gjadër, Albania"
       ]
     ],
     "sources": [
