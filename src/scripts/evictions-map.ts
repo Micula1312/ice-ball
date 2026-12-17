@@ -54,6 +54,6 @@ export function renderEvictionsMap(container:HTMLElement){
     row.append(node('span','eviction-number',String(i+1).padStart(2,'0')),node('span','eviction-name',r.name),node('span','eviction-year',String(r.year)));
     row.addEventListener('click',()=>select(i));items.append(row);rows.push(row);
   });
-  const caption=node('p','caption','7 spazi documentati · seleziona un punto o un nome. Posizioni schematiche, con richiami per i luoghi vicini.');
+  const caption=node('p','caption','Seleziona un punto o un nome per vedere luogo, data e fonti. Posizioni schematiche.');
   top.append(stage,items);container.append(top,detail,caption);select(selected);
 }

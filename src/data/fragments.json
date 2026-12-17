@@ -163,19 +163,19 @@
     "question": "Dove vanno le comunità quando scompaiono i loro spazi?",
     "category": "Territorio / Spazi sociali",
     "date": "17.12.2026",
-    "text": "A dicembre 2025 la stampa riportava un dossier del Viminale con 126 immobili occupati ancora da sgomberare, dopo Leoncavallo e Askatasuna. Nel 2026 altri spazi sociali e abitativi hanno perso la propria sede. La mappa raccoglie gli sgomberi documentati tra il 2025 e il 2026, indicando i luoghi, le date e le fonti.",
-    "note": "Ricognizione non esaustiva al 17.12.2026: il dossier nominativo integrale non è disponibile nelle fonti consultate; non è accertata l’appartenenza di ogni caso ai 126. Spin Time è un’evacuazione seguita da sequestro, non uno sgombero ordinario.",
-    "stat": "126",
-    "unit": "immobili nel dossier del Viminale (dic. 2025)",
+    "text": "Tra il 2025 e il 2026 sono stati sgomberati centri sociali e spazi occupati, punti di riferimento culturali e sociali nei loro territori.",
+    "note": "Mappa parziale. Spin Time: evacuazione e sequestro dopo un incendio.",
+    "stat": "7",
+    "unit": "spazi documentati · 2025–2026",
     "visual": "evictions",
     "metrics": [],
     "sources": [
       [
-        "Il Giornale • dossier del Viminale, 21.12.2025",
+        "Il Giornale • dossier del Viminale, 21.12.2025 (contesto)",
         "https://www.ilgiornale.it/news/politica/ecco-mappa-viminale-dei-126-centri-sgomberare-nella-lista-2586259.html"
       ],
       [
-        "Il Tempo • censimento e lista romana, 19.12.2025",
+        "Il Tempo • censimento romano, 19.12.2025 (contesto)",
         "https://www.iltempo.it/attualita/2025/12/19/news/centri-sociali-occupazioni-abusive-roma-sgomberi--piantedosi-spin-time-casapound-45484936/"
       ]
     ],
