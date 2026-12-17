@@ -1,19 +1,43 @@
 ---
 import Stellar from '../layouts/Stellar.astro';
 const edit='https://github.com/Micula1312/ice-ball/edit/feat/stellar-portal/public/portal-messages.txt';
+const dev=import.meta.env.DEV;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 ---
 <Stellar page="admin" title="Messaggi — pubblicazione">
 <h1>Scrivi.</h1><p class="question">Cose belle, quando ti va.</p>
-<p class="fact-text">Prepara il messaggio, copialo e pubblicalo nel file del portale tramite GitHub. Solo chi ha accesso in scrittura al repository può modificarlo.</p>
-<div class="editor"><label>Messaggio<textarea id="message" maxlength="8000" placeholder="Ciao…"></textarea></label><div class="buttons"><button id="copy" class="primary" type="button">COPIA MESSAGGIO</button><a href={edit} target="_blank" rel="noopener noreferrer">APRI EDITOR GITHUB ↗</a></div><output id="result" aria-live="polite"></output><p class="context">Incolla il blocco all’inizio del file, senza eliminare i messaggi precedenti; poi seleziona Commit changes. Il portale scarica il file aggiornato, senza nuova build. Può esserci un breve ritardo di cache. I messaggi sono pubblici: non inserire dati privati.</p></div>
+<p class="fact-text">{dev?'Modalità prova: i messaggi rimangono in questo browser e non vengono pubblicati online.':'Prepara il messaggio, copialo e pubblicalo nel file del portale tramite GitHub. Solo chi ha accesso in scrittura al repository può modificarlo.'}</p>
+<div class="editor">
+  <label>Messaggio<textarea id="message" maxlength="8000" placeholder="Ciao…"></textarea></label>
+  <div class="buttons">
+    {dev ? <><button id="publish-local" type="button" class="primary">PUBBLICA IN LOCALE</button><button id="clear-local" type="button">SVUOTA TEST</button><a href={base+'portal/'} target="_blank" rel="noopener noreferrer">APRI PORTALE ↗</a></> : <><button id="copy" class="primary" type="button">COPIA MESSAGGIO</button><a href={edit} target="_blank" rel="noopener noreferrer">APRI EDITOR GITHUB ↗</a></>}
+  </div>
+  <output id="result" aria-live="polite"></output>
+  {!dev && <p class="context">Incolla il blocco all’inizio del file, senza eliminare i messaggi precedenti; poi seleziona Commit changes. Il portale scarica il file aggiornato, senza nuova build. Può esserci un breve ritardo di cache. I messaggi sono pubblici: non inserire dati privati.</p>}
+</div>
 </Stellar>
 <script>
 const msg=document.querySelector<HTMLTextAreaElement>('#message')!,out=document.querySelector<HTMLOutputElement>('#result')!;
-document.getElementById('copy')!.addEventListener('click',async()=>{
- if(!msg.value.trim()){out.value='Scrivi un messaggio.';return;}
+const key='ice-ball-local-portal-messages';
+function makeBlock(){
+ if(!msg.value.trim()){out.value='Scrivi un messaggio.';return null;}
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
  const text=msg.value.trim().replace(/^---\s*$/gm,'—');
- const block=date+'\n'+text+'\n---\n';
- try{await navigator.clipboard.writeText(block);out.value='Copiato. Apri l’editor, incolla e fai il commit.'}catch{msg.value=block;msg.focus();msg.select();out.value='Copia manualmente il blocco selezionato.'}
-});
+ return date+'\n'+text+'\n---\n';
+}
+if(import.meta.env.DEV){
+ document.getElementById('publish-local')?.addEventListener('click',()=>{
+   const block=makeBlock();if(!block)return;
+   try{localStorage.setItem(key,block+(localStorage.getItem(key)||''));msg.value='';out.value='Messaggio di prova pubblicato in questo browser.';}catch{out.value='Memoria locale non disponibile.';}
+ });
+ document.getElementById('clear-local')?.addEventListener('click',()=>{
+   if(!confirm('Eliminare tutti i messaggi di prova locali?'))return;
+   try{localStorage.removeItem(key);out.value='Messaggi di prova eliminati.';}catch{out.value='Memoria locale non disponibile.';}
+ });
+}else{
+ document.getElementById('copy')?.addEventListener('click',async()=>{
+   const block=makeBlock();if(!block)return;
+   try{await navigator.clipboard.writeText(block);out.value='Copiato. Apri l’editor, incolla e fai il commit.'}catch{msg.value=block;msg.focus();msg.select();out.value='Copia manualmente il blocco selezionato.'}
+ });
+}
 </script>
