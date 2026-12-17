@@ -1,18 +1,18 @@
 ---
 import Stellar from '../layouts/Stellar.astro';
 ---
-<Stellar page="portal" title="Portal — TAP ME w/love">
+<Stellar page="portal" title="Pretty cute things — TAP ME w/love">
 <div class="eyebrow"><span>♡ PORTAL</span></div>
-<h1>Cose belle.</h1>
-<div class="letter">
-<p>Ciao,</p>
-<p>attraverso questo piccolo portale siamo in connessione.</p>
-<p>Durante le feste, nei momenti di difficoltà emotiva, avvicinati a questo dispositivo per tornare alla realtà dell’anno che è stato. Spero che tu possa trovarci temi curiosi e fonti attendibili, che possano aprire nuove discussioni a tavola, con amici e parenti, e offrirci qualche spunto di riflessione per l’anno che verrà.</p>
-<p>Se ancora non fosse sufficiente, e dovessi sentirne il bisogno, torna su questa pagina nei prossimi giorni.</p>
-<p>Non posso promettertelo, ma spero che tu possa trovarci delle cose belle.</p>
-<p>Con affetto,<br/>Micol</p>
+<h1 lang="en">Pretty cute things.</h1>
+<div class="letter" lang="en">
+<p>Hi,</p>
+<p>through this little portal, we’re connected.</p>
+<p>Over the holidays, in moments of emotional difficulty, come close to this device to reconnect with the reality of the year we’ve just lived through. I hope you’ll find unexpected topics and reliable sources that can spark new conversations around the table with friends and family, and give us something to reflect on as we enter the new year.</p>
+<p>If that still isn’t enough, and you feel the need, come back to this page in the days ahead.</p>
+<p>I can’t promise anything, but I hope you’ll find some pretty cute things here.</p>
+<p>With love,<br/>Micol</p>
 </div>
-<section class="messages"><h2>Messaggi</h2><p id="message-status" class="micro" aria-live="polite">Caricamento…</p><div id="messages"></div><button id="refresh" type="button">↻ AGGIORNA</button></section>
+<section class="messages" lang="en"><h2>Messages</h2><p id="message-status" class="micro" aria-live="polite">Loading…</p><div id="messages"></div><button id="refresh" type="button">↻ REFRESH</button></section>
 </Stellar>
 <script>
 const status=document.getElementById('message-status')!, list=document.getElementById('messages')!, refresh=document.getElementById('refresh') as HTMLButtonElement;
@@ -20,7 +20,7 @@ const remote='https://raw.githubusercontent.com/Micula1312/ice-ball/refs/heads/f
 const fallback=import.meta.env.BASE_URL.replace(/\/$/,'')+'/portal-messages.txt';
 const key='ice-ball-local-portal-messages';
 async function load(){
- refresh.disabled=true;status.textContent='Caricamento…';let cached=false;
+ refresh.disabled=true;status.textContent='Loading…';let cached=false;
  try{
   let raw:string;
   if(import.meta.env.DEV){raw=localStorage.getItem(key)||'';}
@@ -30,8 +30,8 @@ async function load(){
   }
   const blocks=raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
   list.replaceChildren(...blocks.map(m=>{const a=document.createElement('article');a.className='message';const t=document.createElement('time');t.textContent=m.date;t.dateTime=m.date.replace(' ','T');const p=document.createElement('p');p.textContent=m.text;a.append(t,p);return a}));
-  status.textContent=import.meta.env.DEV?(blocks.length?'Messaggi di prova · visibili solo in questo browser':'Nessun messaggio di prova.'):cached?'Versione salvata nell’ultima pubblicazione.':blocks.length?'Ultimi messaggi':'Non ci sono ancora messaggi. A presto :)';
- }catch{status.textContent='Connessione non disponibile. Riprova.'}finally{refresh.disabled=false;}
+  status.textContent=import.meta.env.DEV?(blocks.length?'Test messages · visible only in this browser':'No test messages yet.'):cached?'Showing messages from the last published version.':blocks.length?'Latest messages':'No messages yet. See you soon :)';
+ }catch{status.textContent='Connection unavailable. Try again.'}finally{refresh.disabled=false;}
 }
 refresh.addEventListener('click',load);
 if(import.meta.env.DEV)window.addEventListener('storage',e=>{if(e.key===key)load();});
