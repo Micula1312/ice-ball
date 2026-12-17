@@ -45,8 +45,6 @@ const first = facts.find(f=>f.published)!;
         <ul class="source-list" id="links">{first.sources.map(s=><li><a href={s[1]} target="_blank" rel="noopener noreferrer">{s[0]} ↗</a></li>)}</ul>
       </section>
     </div>
-    <div class="buttons"><button type="button" id="share">COPIA LINK</button></div>
-    <p class="micro" id="feedback" aria-live="polite"></p>
   </article>
 </Stellar>
 
@@ -141,7 +139,7 @@ function renderVisual(f:Fact){
   if(f.metrics.length&&f.visual!=='bars'&&f.visual!=='pie-compare'){const m=element('div','metrics');f.metrics.forEach(([v,l])=>{const p=element('div','metric');p.append(element('strong','',v),element('span','',l));m.append(p)});visual.append(m);}
 }
 function pick(exclude:string=''){const choices=pool.filter(x=>x.id!==exclude);return choices[Math.floor(Math.random()*choices.length)]||pool[0]}
-function render(f:Fact){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);$('feedback').textContent='';}
+function render(f:Fact){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);}
 // A fresh NFC entry has no id; pin the assigned fragment to this URL so
 // refreshing, returning from the portal, or sharing keeps the same fragment.
 const url=new URL(location.href);
@@ -155,6 +153,5 @@ if(!requested){
 }
 url.searchParams.set('id',assigned.id);
 history.replaceState(history.state,'',url);
-$('share').addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('id',current.id);try{await navigator.clipboard.writeText(url.href);$('feedback').textContent='Link copiato.'}catch{$('feedback').textContent=url.href}});
 addEventListener('pagehide',()=>dispose(),{once:true});
 </script>
