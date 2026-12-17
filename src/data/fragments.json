@@ -310,22 +310,13 @@
     "title": "Salari reali",
     "question": "Quanto vale un’ora della nostra vita?",
     "category": "Lavoro / Economia",
-    "date": "2026",
-    "text": "Secondo l’OCSE nel primo trimestre 2026 i salari reali italiani erano ancora inferiori del 6,1% rispetto al primo trimestre 2021, pur essendo cresciuti dell’1,3% rispetto a un anno prima.",
-    "note": "Il confronto tiene conto dell’inflazione; la variazione annua e quella quinquennale descrivono periodi diversi.",
+    "date": "07.07.2026",
+    "text": "Secondo l’OCSE, nel primo trimestre 2026 i salari reali italiani erano ancora inferiori del 6,1% rispetto al primo trimestre 2021: il divario più ampio tra le grandi economie dell’OCSE. Rispetto a un anno prima erano cresciuti dell’1,3%.",
+    "note": "Salario reale = potere d’acquisto, al netto dell’inflazione. Il simulatore applica il calo medio del 6,1% a un importo ipotetico del 2021: non calcola la variazione dello stipendio individuale.",
     "stat": "−6,1%",
-    "unit": "salari reali dal primo trimestre 2021",
-    "visual": "bars",
-    "metrics": [
-      [
-        "100",
-        "2021 · indice"
-      ],
-      [
-        "93,9",
-        "2026 · indice"
-      ]
-    ],
+    "unit": "potere d’acquisto dei salari · 2021–2026",
+    "visual": "wages",
+    "metrics": [],
     "sources": [
       [
         "OCSE • Prospettive dell’occupazione 2026, Italia",
