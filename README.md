@@ -32,7 +32,8 @@ Upload **the contents of `dist/`**, not the folder itself, to
 the hosting file manager.
 
 - NFC entry (permanent): https://thearchiveoftheuntamed.xyz/ice-ball/
-- Public index: /ice-ball/archive/
+- The former /ice-ball/archive/ URL redirects to the portal; no public index is exposed.
+- A fresh NFC entry chooses a fragment and adds its id to the URL. Reloading or sharing the id keeps that fragment. No random navigation or next-fragment button is exposed.
 - Public portal: /ice-ball/portal/
 - Author interface: /ice-ball/admin/
 - Legacy /ice-ball/p/01/ through /ice-ball/p/20/ redirect to the NFC entry.
@@ -45,7 +46,7 @@ cannot execute PHP.
 
 ## Pre-publication checks
 
-- Confirm the NFC URL, loader, random selection, source links, index and portal.
+- Confirm the NFC URL, loader, one-fragment selection, source links, share link and portal.
 - Verify `/ice-ball/portal-api.php?action=messages` returns JSON with
   `success: true` and a messages array.
 - In a private browser confirm admin requests login. Publish a test message

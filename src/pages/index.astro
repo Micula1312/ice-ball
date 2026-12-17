@@ -8,15 +8,13 @@ const first = facts.find(f=>f.published)!;
   <div id="christmas-loader" class="christmas-loader" hidden>
     <div class="christmas-loader-inner">
       <img id="christmas-gif" data-src={base+'christmas-loader.gif'} alt="Buon Natale 2026" width="280" height="161" />
-      <button id="skip-christmas-loader" type="button">SALTA ↗</button>
     </div>
   </div>
   <script is:inline>
     (() => {
       const splash = document.getElementById('christmas-loader');
       const gif = document.getElementById('christmas-gif');
-      const skip = document.getElementById('skip-christmas-loader');
-      if (!splash || !gif || !skip || new URLSearchParams(location.search).has('id') ||
+      if (!splash || !gif || new URLSearchParams(location.search).has('id') ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       splash.hidden = false;
       const hide = () => {
@@ -24,14 +22,12 @@ const first = facts.find(f=>f.published)!;
         clearTimeout(playback);
         splash.hidden = true;
         document.removeEventListener('keydown', onKey);
-        if (document.activeElement === skip) document.getElementById('fragment-title')?.focus({preventScroll: true});
       };
       const onKey = (event) => { if (event.key === 'Escape') hide(); };
       let playback;
       const deadline = setTimeout(hide, 3200);
       gif.addEventListener('load', () => { if (!splash.hidden) playback = setTimeout(hide, 2210); }, {once: true});
       gif.addEventListener('error', hide, {once: true});
-      skip.addEventListener('click', hide);
       document.addEventListener('keydown', onKey);
       gif.src = gif.dataset.src;
     })();
@@ -49,7 +45,7 @@ const first = facts.find(f=>f.published)!;
         <ul class="source-list" id="links">{first.sources.map(s=><li><a href={s[1]} target="_blank" rel="noopener noreferrer">{s[0]} ↗</a></li>)}</ul>
       </section>
     </div>
-    <div class="buttons"><button id="random" class="primary" type="button">↻ UN ALTRO FRAMMENTO</button><button type="button" id="share">COPIA LINK</button><a href={base+'archive/'}>INDEX</a></div>
+    <div class="buttons"><button type="button" id="share">COPIA LINK</button></div>
     <p class="micro" id="feedback" aria-live="polite"></p>
   </article>
 </Stellar>
@@ -58,7 +54,6 @@ const first = facts.find(f=>f.published)!;
   .christmas-loader { position: fixed; inset: 0; z-index: 9999; background: #080808; display: grid; place-items: center; padding: 18px; }
   .christmas-loader-inner { display: grid; justify-items: center; gap: 12px; width: min(100%, 520px); }
   .christmas-loader img { display: block; width: min(100%, 480px); height: auto; image-rendering: pixelated; }
-  .christmas-loader button { color: var(--pink); font-size: 11px; min-height: 36px; border-color: transparent; padding: 8px 14px; }
   @media (prefers-reduced-motion: reduce) { .christmas-loader { display: none !important; } }
 </style>
 <script>
@@ -146,10 +141,20 @@ function renderVisual(f:Fact){
   if(f.metrics.length&&f.visual!=='bars'&&f.visual!=='pie-compare'){const m=element('div','metrics');f.metrics.forEach(([v,l])=>{const p=element('div','metric');p.append(element('strong','',v),element('span','',l));m.append(p)});visual.append(m);}
 }
 function pick(exclude:string=''){const choices=pool.filter(x=>x.id!==exclude);return choices[Math.floor(Math.random()*choices.length)]||pool[0]}
-function render(f:Fact, update=false){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);$('feedback').textContent='';if(update){const url=new URL(location.href);url.searchParams.set('id',f.id);history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'auto'});$('fragment-title').setAttribute('tabindex','-1');$('fragment-title').focus({preventScroll:true});}}
-const requested=new URLSearchParams(location.search).get('id');
-render(pool.find(f=>f.id===requested)||pick());
-$('random').addEventListener('click',()=>render(pick(current.id),true));
+function render(f:Fact){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);$('feedback').textContent='';}
+// A fresh NFC entry has no id; pin the assigned fragment to this URL so
+// refreshing, returning from the portal, or sharing keeps the same fragment.
+const url=new URL(location.href);
+const requested=pool.find(f=>f.id===url.searchParams.get('id'));
+let previous='';
+try{previous=localStorage.getItem('ice-ball-last-fragment')||'';}catch{}
+const assigned=requested||pick(previous);
+render(assigned);
+if(!requested){
+  try{localStorage.setItem('ice-ball-last-fragment',assigned.id);}catch{}
+}
+url.searchParams.set('id',assigned.id);
+history.replaceState(history.state,'',url);
 $('share').addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('id',current.id);try{await navigator.clipboard.writeText(url.href);$('feedback').textContent='Link copiato.'}catch{$('feedback').textContent=url.href}});
 addEventListener('pagehide',()=>dispose(),{once:true});
 </script>
