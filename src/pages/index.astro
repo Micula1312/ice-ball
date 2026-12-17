@@ -45,6 +45,7 @@ const first = facts.find(f=>f.published)!;
         <ul class="source-list" id="links">{first.sources.map(s=><li><a href={s[1]} target="_blank" rel="noopener noreferrer">{s[0]} ↗</a></li>)}</ul>
       </section>
     </div>
+    <div class="buttons"><button id="random" class="primary" type="button">↻ CAMBIA FRAMMENTO</button></div>
   </article>
 </Stellar>
 
@@ -140,18 +141,24 @@ function renderVisual(f:Fact){
 }
 function pick(exclude:string=''){const choices=pool.filter(x=>x.id!==exclude);return choices[Math.floor(Math.random()*choices.length)]||pool[0]}
 function render(f:Fact){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);}
-// A fresh NFC entry has no id; pin the assigned fragment to this URL so
-// refreshing, returning from the portal, or sharing keeps the same fragment.
+// Every entry and reload draws another fragment, except an explicit
+// one-time id for old direct links or local editorial checks.
 const url=new URL(location.href);
 const requested=pool.find(f=>f.id===url.searchParams.get('id'));
-let previous='';
-try{previous=localStorage.getItem('ice-ball-last-fragment')||'';}catch{}
-const assigned=requested||pick(previous);
-render(assigned);
-if(!requested){
-  try{localStorage.setItem('ice-ball-last-fragment',assigned.id);}catch{}
+let previous=typeof history.state?.iceBallLastFragment==='string'?history.state.iceBallLastFragment:'';
+if(!previous){try{previous=localStorage.getItem('ice-ball-last-fragment')||'';}catch{}}
+function show(f:Fact){
+  render(f);
+  try{localStorage.setItem('ice-ball-last-fragment',f.id);}catch{}
+  const link=new URL(location.href);
+  link.searchParams.delete('id');
+  history.replaceState({...history.state,iceBallLastFragment:f.id},'',link);
 }
-url.searchParams.set('id',assigned.id);
-history.replaceState(history.state,'',url);
+show(requested||pick(previous));
+$('random').addEventListener('click',()=>{
+  show(pick(current.id));
+  $('article-grid').scrollTop=0;
+  $('fragment-title').focus({preventScroll:true});
+});
 addEventListener('pagehide',()=>dispose(),{once:true});
 </script>
