@@ -1,7 +1,7 @@
 <?php
 /**
  * ICE BALL — same-origin portal messaging bridge for the WordPress installation
- * in the parent directory. No separate credentials, tables or public write API.
+ * in the /wp directory next to /ice-ball. No separate credentials, tables or public write API.
  */
 if (!defined('DONOTCACHEPAGE')) {
     define('DONOTCACHEPAGE', true);
@@ -10,7 +10,7 @@ if (!defined('WP_USE_THEMES')) {
     define('WP_USE_THEMES', false);
 }
 
-$wp_load = dirname(__DIR__) . '/wp-load.php';
+$wp_load = dirname(__DIR__) . '/wp/wp-load.php';
 if (!is_readable($wp_load)) {
     http_response_code(503);
     header('Content-Type: application/json; charset=utf-8');
@@ -43,7 +43,7 @@ if ($method === 'GET' && $action === 'session') {
     $reply = array(
         'authorized' => $allowed,
         'loggedIn' => $logged_in,
-        'loginUrl' => wp_login_url(home_url('/ice-ball/admin/'), $logged_in && !$allowed),
+        'loginUrl' => wp_login_url('https://thearchiveoftheuntamed.xyz/ice-ball/admin/', $logged_in && !$allowed),
     );
     if ($allowed) {
         $reply['nonce'] = wp_create_nonce($nonce_action);
