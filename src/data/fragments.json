@@ -209,28 +209,36 @@
   {
     "id": "09",
     "title": "CPR",
-    "question": "Che forma ha un confine?",
+    "question": "Più detenzione significa più rimpatri?",
     "category": "Migrazione / Diritti",
     "date": "02.10.2026",
-    "text": "ActionAid e Università di Bari registrano 6.835 ingressi nei CPR italiani nel 2025 e 1.732 rimpatri preceduti da trattenimento. Questi ultimi erano 3.154 nel 2022, pur con meno ingressi.",
-    "note": "Rapporto pubblicato nel 2026, dati fino al 2025. Il rapporto rimpatri/ingressi è un indicatore aggregato, non il tracciamento di singole persone.",
-    "stat": "25,3%",
-    "unit": "rapporto rimpatri / ingressi 2025",
-    "visual": "ratio",
+    "text": "I CPR (Centri di permanenza per il rimpatrio) trattengono persone straniere in attesa di un possibile rimpatrio. Tra il 2022 e il 2025 gli ingressi aumentano da 6.457 a 6.835, mentre i rimpatri dai centri scendono da 3.154 a 1.732 (−45,1%).",
+    "note": "Rapporto ActionAid–UniBari pubblicato nel 2026, dati fino al 2025. I grafici confrontano il numero di rimpatri dai CPR con gli ingressi nello stesso anno, non gli esiti delle singole persone. Il dato 2024 è arrotondato.",
+    "stat": "−45,1%",
+    "unit": "rimpatri dai CPR · 2022–2025",
+    "visual": "pie-compare",
     "metrics": [
       [
-        "6.835",
-        "Ingressi 2025"
+        "48,8%",
+        "2022"
       ],
       [
-        "1.732",
-        "Rimpatri dai CPR"
+        "≈42%",
+        "2024"
+      ],
+      [
+        "25,3%",
+        "2025"
       ]
     ],
     "sources": [
       [
-        "ActionAid / UniBari • Espulsioni",
+        "ActionAid / UniBari • dati nazionali",
         "https://www.actionaid.it/press-area/piu-detenzione-meno-rimpatri-cpr/"
+      ],
+      [
+        "Rapporto Espulsioni 2026 • grafico storico (fig. 11)",
+        "https://trattenuti.actionaid.it/wp-content/uploads/2026/10/Espulsioni-2026.pdf#page=30"
       ]
     ],
     "published": true
