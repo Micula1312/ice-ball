@@ -5,9 +5,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const first = facts.find(f=>f.published)!;
 ---
 <Stellar page="random" title="TAP ME w/love — 2026">
+  <div id="christmas-loader" class="christmas-loader" hidden>
+    <div class="christmas-loader-inner">
+      <img id="christmas-gif" data-src={base+'christmas-loader.gif'} alt="Buon Natale 2026" width="280" height="161" />
+      <button id="skip-christmas-loader" type="button">SALTA ↗</button>
+    </div>
+  </div>
+  <script is:inline>
+    (() => {
+      const splash = document.getElementById('christmas-loader');
+      const gif = document.getElementById('christmas-gif');
+      const skip = document.getElementById('skip-christmas-loader');
+      if (!splash || !gif || !skip || new URLSearchParams(location.search).has('id') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      splash.hidden = false;
+      const hide = () => {
+        clearTimeout(deadline);
+        clearTimeout(playback);
+        splash.hidden = true;
+        document.removeEventListener('keydown', onKey);
+        if (document.activeElement === skip) document.getElementById('fragment-title')?.focus({preventScroll: true});
+      };
+      const onKey = (event) => { if (event.key === 'Escape') hide(); };
+      let playback;
+      const deadline = setTimeout(hide, 3200);
+      gif.addEventListener('load', () => { if (!splash.hidden) playback = setTimeout(hide, 2210); }, {once: true});
+      gif.addEventListener('error', hide, {once: true});
+      skip.addEventListener('click', hide);
+      document.addEventListener('keydown', onKey);
+      gif.src = gif.dataset.src;
+    })();
+  </script>
   <article id="fragment" aria-labelledby="fragment-title">
     <div class="eyebrow"><span id="category">{first.category}</span><time id="date">{first.date}</time></div>
-    <h1 id="fragment-title">{first.title}</h1>
+    <h1 id="fragment-title" tabindex="-1">{first.title}</h1>
     <p class="question" id="question">{first.question}</p>
     <div class="article-grid" id="article-grid">
       <section id="visual" class="visual" aria-label="Visualizzazione"></section>
@@ -22,6 +53,14 @@ const first = facts.find(f=>f.published)!;
     <p class="micro" id="feedback" aria-live="polite"></p>
   </article>
 </Stellar>
+
+<style>
+  .christmas-loader { position: fixed; inset: 0; z-index: 9999; background: #080808; display: grid; place-items: center; padding: 18px; }
+  .christmas-loader-inner { display: grid; justify-items: center; gap: 12px; width: min(100%, 520px); }
+  .christmas-loader img { display: block; width: min(100%, 480px); height: auto; image-rendering: pixelated; }
+  .christmas-loader button { color: var(--pink); font-size: 11px; min-height: 36px; border-color: transparent; padding: 8px 14px; }
+  @media (prefers-reduced-motion: reduce) { .christmas-loader { display: none !important; } }
+</style>
 <script>
 import facts from '../data/fragments.json';
 const pool = facts.filter(f=>f.published);
