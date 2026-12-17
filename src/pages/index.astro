@@ -55,6 +55,23 @@ function renderVisual(f:Fact){
   }else if(f.visual==='bars'){
     const clean=(s:string)=>Number(s.replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
     const vals=f.metrics.map(m=>clean(m[0])),max=Math.max(...vals);const b=element('div','bars');f.metrics.forEach((m,i)=>{const row=element('div');const label=element('div','bar-label');label.append(element('span','',m[1]),element('span','',m[0]));const bar=element('div','bar');bar.style.width=(max>0?vals[i]/max*100:0)+'%';row.append(label,bar);b.append(row)});visual.append(b);appendCaption('Confronto proporzionale · asse con origine zero.');
+  }else if(f.visual==='pie-compare'){
+    const grid=element('div','pie-comparison');
+    f.metrics.forEach(([value,year])=>{
+      const percent=Number(value.replace(/[^\d,.]/g,'').replace(',','.'));
+      const item=element('div','pie-item');
+      const ring=element('div','pie-ring');
+      ring.style.setProperty('--share',percent+'%');
+      ring.setAttribute('role','img');
+      ring.setAttribute('aria-label',year+': '+value+' rimpatri dai CPR rispetto agli ingressi');
+      ring.append(element('strong','',value));
+      item.append(element('span','pie-year',year),ring);
+      grid.append(item);
+    });
+    visual.append(grid);
+    const legend=element('div','pie-legend');legend.append(element('i',''),document.createTextNode(' Rimpatri dai CPR per 100 ingressi'));
+    visual.append(legend);
+    appendCaption('Grigio: differenza rispetto a 100 ingressi. Rapporto 2026, dati fino al 2025.');
   }else if(f.visual==='ratio'){
     const n=Number(f.stat.replace(/[^\d,.]/g,'').replace(',','.'));const track=element('div','ratio-track');track.setAttribute('role','img');track.setAttribute('aria-label',f.stat+' '+f.unit);const fill=element('div','ratio-fill');fill.style.width=n+'%';track.append(fill);visual.append(track);appendCaption('Quota su 100.');
   }else if(f.visual==='clock'){
@@ -66,7 +83,7 @@ function renderVisual(f:Fact){
   }else if(f.visual==='skirt'){
     const box=element('div','fake');const input=element('input');input.type='range';input.min='10';input.max='75';input.value='35';input.setAttribute('aria-label','Lunghezza immaginaria della gonna');const out=element('output');const update=()=>{const length=Number(input.value);out.value=length+' cm — '+(length<43?'meno affidabile':'più affidabile');};input.addEventListener('input',update);update();box.append(element('strong','','FIDELITY METER'),input,out);visual.append(box);appendCaption('Satira della dichiarazione: soglia arbitraria, nessuna correlazione reale.');
   }
-  if(f.metrics.length&&f.visual!=='bars'){const m=element('div','metrics');f.metrics.forEach(([v,l])=>{const p=element('div','metric');p.append(element('strong','',v),element('span','',l));m.append(p)});visual.append(m);}
+  if(f.metrics.length&&f.visual!=='bars'&&f.visual!=='pie-compare'){const m=element('div','metrics');f.metrics.forEach(([v,l])=>{const p=element('div','metric');p.append(element('strong','',v),element('span','',l));m.append(p)});visual.append(m);}
 }
 function pick(exclude:string=''){const choices=pool.filter(x=>x.id!==exclude);return choices[Math.floor(Math.random()*choices.length)]||pool[0]}
 function render(f:Fact, update=false){current=f;$('category').textContent=f.category;$('date').textContent=f.date;$('fragment-title').textContent=f.title;$('question').textContent=f.question;$('fact').textContent=f.text;$('note').textContent=f.note;$('links').replaceChildren(...f.sources.map(([label,url])=>{const li=element('li');const a=element('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li}));renderVisual(f);$('feedback').textContent='';if(update){const url=new URL(location.href);url.searchParams.set('id',f.id);history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'auto'});$('fragment-title').setAttribute('tabindex','-1');$('fragment-title').focus({preventScroll:true});}}
