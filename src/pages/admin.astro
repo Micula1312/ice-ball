@@ -1,43 +1,73 @@
 ---
 import Stellar from '../layouts/Stellar.astro';
-const edit='https://github.com/Micula1312/ice-ball/edit/feat/stellar-portal/public/portal-messages.txt';
-const dev=import.meta.env.DEV;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 ---
 <Stellar page="admin" title="Messaggi — pubblicazione">
-<h1>Scrivi.</h1><p class="question">Cose belle, quando ti va.</p>
-<p class="fact-text">{dev?'Modalità prova: i messaggi rimangono in questo browser e non vengono pubblicati online.':'Prepara il messaggio, copialo e pubblicalo nel file del portale tramite GitHub. Solo chi ha accesso in scrittura al repository può modificarlo.'}</p>
-<div class="editor">
+<h1>Scrivi.</h1><p class="question">Pretty cute things, quando ti va.</p>
+<p id="mode" class="fact-text" aria-live="polite">Verifica della connessione…</p>
+<div class="buttons" id="login-group" hidden>
+  <a id="login-link" class="primary" href="#">ACCEDI CON WORDPRESS ↗</a>
+  <button id="check-session" type="button">RICONTROLLA ACCESSO</button>
+</div>
+<div class="editor" id="editor" hidden>
   <label>Messaggio<textarea id="message" maxlength="8000" placeholder="Ciao…"></textarea></label>
   <div class="buttons">
-    {dev ? <><button id="publish-local" type="button" class="primary">PUBBLICA IN LOCALE</button><button id="clear-local" type="button">SVUOTA TEST</button><a href={base+'portal/'} target="_blank" rel="noopener noreferrer">APRI PORTALE ↗</a></> : <><button id="copy" class="primary" type="button">COPIA MESSAGGIO</button><a href={edit} target="_blank" rel="noopener noreferrer">APRI EDITOR GITHUB ↗</a></>}
+    <button id="publish" type="button" class="primary">PUBBLICA MESSAGGIO</button>
+    <button id="clear-local" type="button" hidden>SVUOTA TEST</button>
+    <a href={base+'portal/'} target="_blank" rel="noopener noreferrer">APRI PORTALE ↗</a>
   </div>
   <output id="result" aria-live="polite"></output>
-  {!dev && <p class="context">Incolla il blocco all’inizio del file, senza eliminare i messaggi precedenti; poi seleziona Commit changes. Il portale scarica il file aggiornato, senza nuova build. Può esserci un breve ritardo di cache. I messaggi sono pubblici: non inserire dati privati.</p>}
+  <p class="context" id="publication-note"></p>
 </div>
 </Stellar>
 <script>
 const msg=document.querySelector<HTMLTextAreaElement>('#message')!,out=document.querySelector<HTMLOutputElement>('#result')!;
+const mode=document.getElementById('mode')!,editor=document.getElementById('editor')!,loginGroup=document.getElementById('login-group')!,loginLink=document.querySelector<HTMLAnchorElement>('#login-link')!,publish=document.querySelector<HTMLButtonElement>('#publish')!,clear=document.querySelector<HTMLButtonElement>('#clear-local')!,note=document.getElementById('publication-note')!;
 const key='ice-ball-local-portal-messages';
-function makeBlock(){
- if(!msg.value.trim()){out.value='Scrivi un messaggio.';return null;}
- const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
- const text=msg.value.trim().replace(/^---\s*$/gm,'—');
- return date+'\n'+text+'\n---\n';
+const api=import.meta.env.BASE_URL.replace(/\/$/,'')+'/portal-api.php';
+const local=import.meta.env.DEV||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+let nonce='';
+async function request(action:string,options:RequestInit={}){
+ const res=await fetch(api+'?action='+action+'&t='+Date.now(),{credentials:'same-origin',cache:'no-store',...options});
+ const ct=res.headers.get('content-type')||'';
+ if(!ct.includes('application/json'))throw Error('Backend WordPress non disponibile.');
+ const body=await res.json();
+ if(!res.ok||!body.success)throw Error(body.data?.message||'Richiesta non riuscita.');
+ return body.data;
 }
-if(import.meta.env.DEV){
- document.getElementById('publish-local')?.addEventListener('click',()=>{
-   const block=makeBlock();if(!block)return;
-   try{localStorage.setItem(key,block+(localStorage.getItem(key)||''));msg.value='';out.value='Messaggio di prova pubblicato in questo browser.';}catch{out.value='Memoria locale non disponibile.';}
- });
- document.getElementById('clear-local')?.addEventListener('click',()=>{
-   if(!confirm('Eliminare tutti i messaggi di prova locali?'))return;
-   try{localStorage.removeItem(key);out.value='Messaggi di prova eliminati.';}catch{out.value='Memoria locale non disponibile.';}
- });
-}else{
- document.getElementById('copy')?.addEventListener('click',async()=>{
-   const block=makeBlock();if(!block)return;
-   try{await navigator.clipboard.writeText(block);out.value='Copiato. Apri l’editor, incolla e fai il commit.'}catch{msg.value=block;msg.focus();msg.select();out.value='Copia manualmente il blocco selezionato.'}
- });
+async function check(){
+ editor.hidden=true;loginGroup.hidden=true;nonce='';mode.textContent='Verifica della connessione…';
+ try{
+  const data=await request('session');
+  if(data.authorized&&typeof data.nonce==='string'){
+   nonce=data.nonce;editor.hidden=false;mode.textContent='Connessa a WordPress. I messaggi saranno pubblici.';
+   note.textContent='Il messaggio comparirà nel portale senza una nuova build.';
+  }else{
+   mode.textContent=data.loggedIn?'Serve un account amministratore WordPress.':'Accedi al tuo account WordPress per scrivere.';
+   loginLink.href=data.loginUrl;loginGroup.hidden=false;
+  }
+ }catch(e){mode.textContent='Backend non disponibile: verifica che portal-api.php sia nella cartella ice-ball accanto alla root WordPress.';}
 }
+if(local){
+ editor.hidden=false;clear.hidden=false;publish.textContent='PUBBLICA IN LOCALE';
+ mode.textContent='Modalità prova: i messaggi rimangono in questo browser.';
+ note.textContent='Nessun messaggio di prova viene pubblicato online.';
+ clear.addEventListener('click',()=>{if(confirm('Eliminare tutti i messaggi di prova locali?')){try{localStorage.removeItem(key);out.value='Messaggi di prova eliminati.';}catch{out.value='Memoria locale non disponibile.';}}});
+}else{document.getElementById('check-session')?.addEventListener('click',check);check();}
+publish.addEventListener('click',async()=>{
+ const text=msg.value.trim();
+ if(!text){out.value='Scrivi un messaggio.';return;}
+ if(local){
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+  const block=date+'\n'+text.replace(/^---\s*$/gm,'—')+'\n---\n';
+  try{localStorage.setItem(key,block+(localStorage.getItem(key)||''));msg.value='';out.value='Messaggio di prova pubblicato.';}catch{out.value='Memoria locale non disponibile.';}
+  return;
+ }
+ if(!nonce){out.value='Accedi a WordPress prima di pubblicare.';return;}
+ publish.disabled=true;out.value='Pubblicazione…';
+ try{
+  await request('publish',{method:'POST',headers:{'Content-Type':'application/json','X-Ice-Ball-Nonce':nonce},body:JSON.stringify({text})});
+  if(msg.value.trim()===text)msg.value='';out.value='Messaggio pubblicato! Ora è visibile nel portale.';
+ }catch(e){out.value=e instanceof Error?e.message:'Pubblicazione non riuscita.';}finally{publish.disabled=false;}
+});
 </script>
