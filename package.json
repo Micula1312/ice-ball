@@ -10,8 +10,7 @@
     "build:hosting": "astro build --base /ice-ball/"
   },
   "dependencies": {
-    "astro": "^5.0.0",
-    "three": "^0.180.0"
+    "astro": "^5.0.0"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

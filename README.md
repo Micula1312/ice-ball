@@ -1,23 +1,59 @@
-# ICE_BALL.exe
+# TAP ME w/love — ICE BALL 2026
 
-An affective interface disguised as a Christmas ornament.
+A small NFC souvenir from 2026 by Micol Gelsi. Edition of 20.
 
-## Concept
+## Production branch
+`feat/stellar-portal` — Astro, TypeScript, CSS and Canvas. No 3D runtime.
+The profile studio and 3MF viewer are preserved on `archive/studio-3d`.
+The original Candy/Advent prototype remains on `feat/advent-scratch-v01`.
 
-Ten NFC-enabled physical Christmas ornaments connect to a shared digital Advent calendar. Each ornament may later receive individual content through its own permanent URL.
-
-- **ADVENT MODE:** Scratch the current day's cover to reveal an artwork, GIF, video, message or meme.
-- **ARCHIVE:** Browse previous dates in a calendar; future dates remain locked.
-- **AFTER CHRISTMAS:** The interface begins to mutate, revealing an ongoing personal portal.
-
-## Stack
-Astro + TypeScript + HTML Canvas. Mobile-first. Europe/Rome day boundaries.
-
-## Development
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Public demo content only. Personal messages should not be committed to this repository.
+Local admin and portal messages are browser-only tests. View the publication
+build with `npm run build:hosting` and `npm run preview -- --base /ice-ball/`.
+
+## Production on Hostinger
+
+```bash
+npm ci
+npm run build:hosting
+```
+
+Upload **the contents of `dist/`**, not the folder itself, to
+`public_html/ice-ball/`. Keep the site's WordPress installation in
+`public_html/wp/` intact. Include `portal-api.php` and the fallback
+`portal-messages.txt`. After a successful upload, the obsolete
+`ice-ball/studio/` and `ice-ball/viewer/` folders may be removed from
+the hosting file manager.
+
+- NFC entry (permanent): https://thearchiveoftheuntamed.xyz/ice-ball/
+- Public index: /ice-ball/archive/
+- Public portal: /ice-ball/portal/
+- Author interface: /ice-ball/admin/
+- Legacy /ice-ball/p/01/ through /ice-ball/p/20/ redirect to the NFC entry.
+
+Live publishing uses the existing WordPress administrator login and a
+session-bound nonce. The API loads `../wp/wp-load.php` and stores messages
+in the WordPress option `ice_ball_portal_messages_v1`; rebuilding the static
+site does not erase the database. GitHub Pages is a static preview only and
+cannot execute PHP.
+
+## Pre-publication checks
+
+- Confirm the NFC URL, loader, random selection, source links, index and portal.
+- Verify `/ice-ball/portal-api.php?action=messages` returns JSON with
+  `success: true` and a messages array.
+- In a private browser confirm admin requests login. Publish a test message
+  as a WordPress administrator and check it from a separate browser.
+- If the live API is unavailable the portal identifies the saved-message
+  fallback. Never enter private details into public messages.
+- Edit published fragments in `src/data/fragments.json` and the map dataset
+  in `src/data/evictions.json`. Check facts and sources before release.
+- Keep generated `dist/`, local `node_modules/`, cache and credentials
+  out of version control. The lockfile pins reproducible dependencies; it
+  is not uploaded to the host.
