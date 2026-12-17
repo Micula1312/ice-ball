@@ -55,6 +55,24 @@ function renderVisual(f:Fact){
   }else if(f.visual==='bars'){
     const clean=(s:string)=>Number(s.replace(/[^\d,.]/g,'').replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
     const vals=f.metrics.map(m=>clean(m[0])),max=Math.max(...vals);const b=element('div','bars');f.metrics.forEach((m,i)=>{const row=element('div');const label=element('div','bar-label');label.append(element('span','',m[1]),element('span','',m[0]));const bar=element('div','bar');bar.style.width=(max>0?vals[i]/max*100:0)+'%';row.append(label,bar);b.append(row)});visual.append(b);appendCaption('Confronto proporzionale · asse con origine zero.');
+  }else if(f.visual==='wages'){
+    const box=element('div','fake wage-calculator');
+    const label=element('label','','Salario di riferimento nel 2021 (€)');
+    const amount=element('input'); amount.type='number'; amount.min='0'; amount.max='1000000'; amount.step='any'; amount.value='1500'; amount.inputMode='decimal'; amount.setAttribute('aria-label','Salario ipotetico nel 2021, in euro'); label.append(amount);
+    const results=element('div','wage-results');
+    const equivalent=element('output','wage-value');
+    const difference=element('output','wage-loss');
+    const euro=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+    const update=()=>{
+      const v=amount.valueAsNumber;
+      if(!Number.isFinite(v)||v<0||v>1000000){equivalent.value='—';difference.value='Inserisci un importo valido.';return;}
+      equivalent.value=euro.format(v*.939);
+      difference.value='− '+euro.format(v*.061)+' di potere d’acquisto';
+    };
+    results.append(element('span','micro','POTERE D’ACQUISTO EQUIVALENTE NEL 2026'),equivalent,difference);
+    box.append(label,results);
+    amount.addEventListener('input',update);update();visual.append(box);
+    appendCaption('Simulazione del calo medio · valori espressi in euro del 2021.');
   }else if(f.visual==='pie-compare'){
     const grid=element('div','pie-comparison');
     f.metrics.forEach(([value,year])=>{
