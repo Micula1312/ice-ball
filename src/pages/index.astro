@@ -63,6 +63,7 @@ const first = facts.find(f=>f.published)!;
 </style>
 <script>
 import facts from '../data/fragments.json';
+import { renderEvictionsMap } from '../scripts/evictions-map';
 const pool = facts.filter(f=>f.published);
 type Fact = typeof pool[number];
 const $ = (id:string)=>document.getElementById(id)!;
@@ -75,7 +76,9 @@ function renderVisual(f:Fact){
   dispose();dispose=()=>{};visual.replaceChildren();
   const hide=f.visual==='none'&&!f.stat;visual.hidden=hide;$('article-grid').classList.toggle('text-only',hide);if(hide)return;
   if(f.stat){const t=element('div','stat-line');t.append(element('div','stat',f.stat),element('div','stat-unit',f.unit));visual.append(t);}
-  if(f.visual==='soil'){
+  if(f.visual==='evictions'){
+    renderEvictionsMap(visual);
+  }else if(f.visual==='soil'){
     const c=element('canvas');c.width=64;c.height=36;c.setAttribute('aria-label','Simulazione astratta: un pixel per metro quadrato');visual.append(c);
     const count=element('output','micro','0,0 m²');visual.append(count);
     const ctx=c.getContext('2d');if(ctx){let raf=0,start=0,painted=0,order:number[]=[];

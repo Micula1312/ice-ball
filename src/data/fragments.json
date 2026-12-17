@@ -162,17 +162,21 @@
     "title": "Dopo lo sgombero",
     "question": "Dove vanno le comunità quando scompaiono i loro spazi?",
     "category": "Territorio / Spazi sociali",
-    "date": "11.12.2026",
-    "text": "A quasi un anno dallo sgombero di Askatasuna, avvenuto il 18 dicembre 2025, la sede torinese resta presidiata. Nel dicembre 2026 gli attivisti annunciano una nuova mobilitazione per ricordare lo spazio e le vertenze dell’anno.",
-    "note": "L’evento archiviato è l’annuncio del 2026, non lo sgombero del 2025. La mobilitazione annunciata non è ancora avvenuta al 16 dicembre.",
-    "stat": "2025 → 2026",
-    "unit": "Torino",
-    "visual": "none",
+    "date": "17.12.2026",
+    "text": "A dicembre 2025 la stampa riportava un dossier del Viminale con 126 immobili occupati ancora da sgomberare, dopo Leoncavallo e Askatasuna. Nel 2026 altri spazi sociali e abitativi hanno perso la propria sede. La mappa raccoglie gli sgomberi documentati tra il 2025 e il 2026, indicando i luoghi, le date e le fonti.",
+    "note": "Ricognizione non esaustiva al 17.12.2026: il dossier nominativo integrale non è disponibile nelle fonti consultate; non è accertata l’appartenenza di ogni caso ai 126. Spin Time è un’evacuazione seguita da sequestro, non uno sgombero ordinario.",
+    "stat": "126",
+    "unit": "immobili nel dossier del Viminale (dic. 2025)",
+    "visual": "evictions",
     "metrics": [],
     "sources": [
       [
-        "ANSA • 11 dicembre 2026",
-        "https://www.ansa.it/sito/notizie/cronaca/2026/12/11/askatasuna-corteo-a-torino-a-un-anno-dallo-sgombero-del-centro-sociale_f42e8e04-2658-419b-a6f5-dcf69aceac5b.html"
+        "Il Giornale • dossier del Viminale, 21.12.2025",
+        "https://www.ilgiornale.it/news/politica/ecco-mappa-viminale-dei-126-centri-sgomberare-nella-lista-2586259.html"
+      ],
+      [
+        "Il Tempo • censimento e lista romana, 19.12.2025",
+        "https://www.iltempo.it/attualita/2025/12/19/news/centri-sociali-occupazioni-abusive-roma-sgomberi--piantedosi-spin-time-casapound-45484936/"
       ]
     ],
     "published": true

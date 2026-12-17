@@ -182,3 +182,24 @@ body[data-page="archive"] main > :not(.index-list) { flex-shrink: 0; }
 .wage-results { display:grid; gap:4px; padding-top:6px; border-top:1px solid var(--line); }
 .wage-value { color:var(--green)!important; font-size:clamp(23px,3vw,34px); font-weight:700; letter-spacing:-.04em; }
 .wage-loss { color:var(--pink); font-size:12px; }
+
+/* Schematic map of documented lost spaces, with accessible numbered controls. */
+.evictions-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); gap:8px; align-items:start; }
+.evictions-map { position:relative; aspect-ratio:1; min-width:0; border:1px solid var(--line); }
+.visual .evictions-map canvas { width:100%; max-width:none; height:100%; display:block; image-rendering:auto; }
+.evictions-map .eviction-pin { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(23px,3vw,27px); height:clamp(23px,3vw,27px); min-height:0; padding:0; border:1px solid var(--green); color:var(--green); background:var(--bg); font-size:11px; font-weight:700; border-radius:50%; }
+.evictions-map .eviction-pin.evacuation { border-style:dashed; }
+.evictions-map .eviction-pin[aria-pressed="true"] { border-color:var(--pink); color:var(--bg); background:var(--pink); z-index:1; }
+.evictions-list { display:grid; align-content:start; }
+.evictions-list .eviction-row { display:grid; grid-template-columns:16px minmax(0,1fr) auto; align-items:center; width:100%; gap:4px; min-height:26px; border:0; border-bottom:1px solid var(--line); padding:3px 1px; text-align:left; font-size:11px; line-height:1.15; }
+.eviction-row[aria-pressed="true"] { color:var(--pink); border-color:var(--pink); }
+.eviction-number { color:var(--green); font-size:10px; }
+.eviction-year { color:var(--muted); font-size:9px; }
+.evictions-detail { border-top:1px solid var(--line); padding-top:5px; display:grid; gap:3px; font-size:11px; line-height:1.25; }
+.evictions-detail-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px; }
+.evictions-detail-heading strong { font-size:14px; letter-spacing:-.02em; }
+.evictions-date { color:var(--pink); font-weight:700; }
+.evictions-kind { color:var(--muted); }
+.evictions-links { display:flex; flex-wrap:wrap; gap:2px 9px; }
+.evictions-links a { color:var(--green); text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
+@media(max-width:359px) { .evictions-layout { grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); gap:5px; } .evictions-list .eviction-row { font-size:10px; grid-template-columns:13px minmax(0,1fr) auto; gap:2px; } }

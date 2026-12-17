@@ -1,0 +1,160 @@
+[
+  {
+    "name": "Leoncavallo",
+    "city": "Milano",
+    "place": "Via Watteau 7",
+    "dates": "21.08.2025",
+    "kind": "Sgombero",
+    "year": 2025,
+    "anchor": [
+      9.19,
+      45.46
+    ],
+    "pin": [
+      0.45,
+      0.12
+    ],
+    "sources": [
+      [
+        "Il Giorno • 21.08.2026",
+        "https://www.ilgiorno.it/milano/cronaca/leoncavallo-sgombero-un-anno-fa-pnpwa1y2"
+      ]
+    ]
+  },
+  {
+    "name": "Askatasuna",
+    "city": "Torino",
+    "place": "Corso Regina Margherita 47",
+    "dates": "18.12.2025",
+    "kind": "Sgombero",
+    "year": 2025,
+    "anchor": [
+      7.69,
+      45.07
+    ],
+    "pin": [
+      0.12,
+      0.28
+    ],
+    "sources": [
+      [
+        "ANSA • 11.12.2026",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/12/11/askatasuna-corteo-a-torino-a-un-anno-dallo-sgombero-del-centro-sociale_f42e8e04-2658-419b-a6f5-dcf69aceac5b.html"
+      ]
+    ]
+  },
+  {
+    "name": "ZK Squat",
+    "city": "Roma / Ostia",
+    "place": "Via Epaminonda 12",
+    "dates": "29.01.2026",
+    "kind": "Sgombero",
+    "year": 2026,
+    "anchor": [
+      12.3,
+      41.75
+    ],
+    "pin": [
+      0.19,
+      0.53
+    ],
+    "sources": [
+      [
+        "Questura di Roma • 29.01.2026",
+        "https://questure.poliziadistato.it/it/Roma/articolo/3453697b92626fe7b788780125"
+      ]
+    ]
+  },
+  {
+    "name": "L38 Squat",
+    "city": "Roma / Laurentino",
+    "place": "Via Domenico Giuliotti",
+    "dates": "28.04.2026",
+    "kind": "Sgombero",
+    "year": 2026,
+    "anchor": [
+      12.48,
+      41.83
+    ],
+    "pin": [
+      0.2,
+      0.75
+    ],
+    "sources": [
+      [
+        "ANSA • 28.04.2026",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/04/28/sgomberato-un-centro-sociale-a-roma-recuperati-50-alloggi-popolari_6280350f-a790-4cc4-b9f1-eb9c80811fad.html"
+      ]
+    ]
+  },
+  {
+    "name": "Bencivenga",
+    "city": "Roma / Montesacro",
+    "place": "Via Generale Roberto Bencivenga 15",
+    "dates": "15–16.06.2026; 13.07.2026",
+    "kind": "Sgombero e nuovo sgombero dopo la rioccupazione",
+    "year": 2026,
+    "anchor": [
+      12.54,
+      41.93
+    ],
+    "pin": [
+      0.83,
+      0.43
+    ],
+    "sources": [
+      [
+        "ANSA • 16.06.2026",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/06/16/piantedosi-sgomberato-centro-anarchico-a-roma_ea78232a-edac-4019-a9e7-701f56a37a7a.html"
+      ],
+      [
+        "ANSA • 13.07.2026 (riporta il 15 giugno per il primo intervento)",
+        "https://www.ansa.it/lazio/notizie/2026/07/13/roma-bencivenga-occupato-la-polizia-lo-sgombera-nuovamente-allalba_93c7cad1-4edd-4e38-9c21-c7d5fa91178b.html"
+      ]
+    ]
+  },
+  {
+    "name": "SOCS",
+    "city": "Milano / Città Studi",
+    "place": "Via Celoria",
+    "dates": "14.07.2026",
+    "kind": "Sgombero",
+    "year": 2026,
+    "anchor": [
+      9.23,
+      45.48
+    ],
+    "pin": [
+      0.66,
+      0.25
+    ],
+    "sources": [
+      [
+        "ANSA • 14.07.2026",
+        "https://www.ansa.it/sito/notizie/cronaca/2026/07/14/sgomberato-il-socs-16-denunciati-per-occupazione-abusiva_0a69cbe1-d856-43c5-8ef1-be796ea41598.html"
+      ]
+    ]
+  },
+  {
+    "name": "Spin Time",
+    "city": "Roma / Esquilino",
+    "place": "Via di Santa Croce in Gerusalemme 55",
+    "dates": "29–30.07.2026",
+    "kind": "Evacuazione dopo un incendio e sequestro dell’immobile",
+    "year": 2026,
+    "anchor": [
+      12.51,
+      41.89
+    ],
+    "pin": [
+      0.78,
+      0.65
+    ],
+    "sources": [
+      [
+        "Euronews • 26.08.2026",
+        "https://it.euronews.com/2026/08/26/a-roma-400-persone-sono-in-strada-da-oltre-venti-giorni-dopo-lo-sgombero-del-centro-social"
+      ]
+    ]
+  }
+]
