@@ -16,24 +16,44 @@ import Stellar from '../layouts/Stellar.astro';
 </Stellar>
 <script>
 const status=document.getElementById('message-status')!, list=document.getElementById('messages')!, refresh=document.getElementById('refresh') as HTMLButtonElement;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+const api=base+'portal-api.php';
 const remote='https://raw.githubusercontent.com/Micula1312/ice-ball/refs/heads/feat/stellar-portal/public/portal-messages.txt';
-const fallback=import.meta.env.BASE_URL.replace(/\/$/,'')+'/portal-messages.txt';
+const fallback=base+'portal-messages.txt';
 const key='ice-ball-local-portal-messages';
+const local=import.meta.env.DEV||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+type Message={date:string,text:string};
+function parseText(raw:string):Message[]{
+ return raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function draw(blocks:Message[]){
+ list.replaceChildren(...blocks.map(m=>{
+  const a=document.createElement('article');a.className='message';
+  const t=document.createElement('time');t.dateTime=m.date.replace(' ','T');
+  const iso=m.date.includes('T');const date=new Date(m.date);
+  t.textContent=iso&&!isNaN(date.valueOf())?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',dateStyle:'medium',timeStyle:'short'}).format(date):m.date;
+  const p=document.createElement('p');p.textContent=m.text;a.append(t,p);return a;
+ }));
+}
 async function load(){
- refresh.disabled=true;status.textContent='Loading…';let cached=false;
+ refresh.disabled=true;status.textContent='Loading…';
  try{
-  let raw:string;
-  if(import.meta.env.DEV){raw=localStorage.getItem(key)||'';}
-  else {
-    let res:Response;try{res=await fetch(remote+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error('remote')}catch{cached=true;res=await fetch(fallback,{cache:'no-store'});if(!res.ok)throw Error('fallback')}
-    raw=await res.text();
+  if(local){const blocks=parseText(localStorage.getItem(key)||'');draw(blocks);status.textContent=blocks.length?'Test messages · visible only in this browser':'No test messages yet.';return;}
+  try{
+   const res=await fetch(api+'?action=messages&t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});
+   if(!res.ok||!(res.headers.get('content-type')||'').includes('application/json'))throw Error('api');
+   const body=await res.json();
+   if(!body.success||!Array.isArray(body.data?.messages))throw Error('api');
+   const messages=body.data.messages.filter((m:unknown):m is Message=>Boolean(m&&typeof (m as Message).date==='string'&&typeof (m as Message).text==='string'));
+   draw(messages);status.textContent=messages.length?'Latest messages':'No messages yet. See you soon :)';return;
+  }catch{
+   // Static fallback is deliberately labelled; never imply that it is live.
+   let res:Response;try{res=await fetch(remote+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error('remote')}catch{res=await fetch(fallback,{cache:'no-store'});if(!res.ok)throw Error('fallback')}
+   draw(parseText(await res.text()));status.textContent='Live updates unavailable. Showing saved messages.';
   }
-  const blocks=raw.split(/^---\s*$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const [date,...rest]=s.split('\n');return {date:date.trim(),text:rest.join('\n').trim()}}).filter(x=>/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?$/.test(x.date)&&x.text).sort((a,b)=>b.date.localeCompare(a.date));
-  list.replaceChildren(...blocks.map(m=>{const a=document.createElement('article');a.className='message';const t=document.createElement('time');t.textContent=m.date;t.dateTime=m.date.replace(' ','T');const p=document.createElement('p');p.textContent=m.text;a.append(t,p);return a}));
-  status.textContent=import.meta.env.DEV?(blocks.length?'Test messages · visible only in this browser':'No test messages yet.'):cached?'Showing messages from the last published version.':blocks.length?'Latest messages':'No messages yet. See you soon :)';
  }catch{status.textContent='Connection unavailable. Try again.'}finally{refresh.disabled=false;}
 }
 refresh.addEventListener('click',load);
-if(import.meta.env.DEV)window.addEventListener('storage',e=>{if(e.key===key)load();});
+if(local)window.addEventListener('storage',e=>{if(e.key===key)load();});
 load();
 </script>
